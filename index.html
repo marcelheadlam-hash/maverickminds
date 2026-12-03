@@ -1582,7 +1582,7 @@ function reserveForm(){
   ${field("rs-nd","Which best describes your child? (optional)",`<select id="rs-nd" name="child_neurotype"><option value="">Choose one</option><option>ADHD</option><option>Has ASD</option><option>Has ADHD and ASD</option><option>Neither</option><option>Not sure</option><option>Prefer not to say</option></select>`, "Diagnosed or not. This helps us plan groups, and you don't have to answer.")}
   <div class="field check"><input type="checkbox" id="rs-nd-consent" name="health_consent" value="Yes"><label for="rs-nd-consent">If you chose ADHD, ASD or both: I agree to Maverick Minds storing this as health information, only to plan groups and support. I can ask for it to be deleted at any time.</label></div>
   ${field("rs-area","Your postcode area",`<input id="rs-area" name="postcode_area" placeholder="For example, HA2" autocomplete="off" required>`, "Just the first part of your postcode. It helps us choose a venue that's easy to reach.")}
-  ${field("rs-format","Which would suit your child?",`<select id="rs-format" name="format_preference" required><option value="">Choose one</option><option>Group (up to 40 children, £119 a month)</option><option>Small group (up to 20 children, £149 a month)</option><option>Not sure yet</option></select>`, "We'll talk it through on your get-to-know-you call.")}
+  ${field("rs-format","Which would suit your child?",`<select id="rs-format" name="format_preference" required><option value="">Choose one</option><option>Group (up to 40 children, £25 a session)</option><option>Small group (up to 20 children, £30 a session)</option><option>Not sure yet</option></select>`, "We'll talk it through on your get-to-know-you call.")}
   ${field("rs-time","Morning or afternoon session?",`<select id="rs-time" name="session_preference" required><option value="">Choose one</option><option>Morning</option><option>Afternoon</option><option>Either</option></select>`)}
   ${field("rs-heard","How did you hear about us? (optional)",`<input id="rs-heard" name="heard_from">`)}
   ${consent("rs-consent")}
@@ -1841,7 +1841,7 @@ home(){
   <ul class="ticks">
     <li><b>Three hours every week</b> for every child, including those with ADHD or autism. No diagnosis needed.</li>
     <li><b>Two ways to join:</b> a group of 40 with one adult for every 10 children, or a small group of 20 with one adult for every 5. All staff trained in ADHD, autism and SEN, with an Enhanced DBS check.</li>
-    <li><b>From £119 a month</b>, with one-to-one support at no extra cost. Cancel any time.</li>
+    <li><b>From £25 a session</b>, paid monthly, with one-to-one support at no extra cost. Cancel any time.</li>
   </ul>
   <a class="why-more" href="#fees">Fees and what's included →</a>
   <a class="why-more" href="#adhd-autism">If your child has ADHD or autism →</a>
@@ -2044,8 +2044,8 @@ sessions(){
 <section class="stack">
   <h2>Two ways to join</h2>
   <div class="grid">
-    <div class="card"><h3>Group · £119 a month</h3><p>Up to 40 children, with one adult for every 10. Led by Marcel and Elysse.</p></div>
-    <div class="card"><h3>Small group · £149 a month</h3><p>Up to 20 children, with one adult for every 5. For children who'd like more support.</p></div>
+    <div class="card"><h3>Group · £25 a session</h3><p>Up to 40 children, with one adult for every 10. Led by Marcel and Elysse.</p></div>
+    <div class="card"><h3>Small group · £30 a session</h3><p>Up to 20 children, with one adult for every 5. For children who'd like more support.</p></div>
   </div>
   <p>Same three-hour session, same skills, same Social hour. Not sure which suits your child? We'll talk it through on your get-to-know-you call.</p>
 </section>
@@ -2065,7 +2065,7 @@ sessions(){
     <dl class="facts">
       <dt>Who</dt><dd>Every young person in Years 7 to 11, in two groups: Key Stage 3 (Years 7 to 9) and Key Stage 4 (Years 10 and 11). That includes children with ADHD, autism or both, diagnosed or not.</dd>
       <dt>When</dt><dd>Once a week, 3 hours. We'll confirm the day before launch.</dd>
-      <dt>Price</dt><dd>£119 a month for the group, £149 for the small group. Or £30 a session. <a href="#fees">See fees</a>.</dd>
+      <dt>Price</dt><dd>£25 a session for the group, £30 for the small group, paid monthly. 25% off for brothers and sisters. <a href="#fees">See fees</a>.</dd>
       <dt>Staff</dt><dd>Trained in ADHD, autism and SEN, all Enhanced DBS checked. 1 adult for every 10 children in the group, and every 5 in the small group. One-to-one support included where needed.</dd>
       <dt>Where</dt><dd>London. We'll share the venue before launch.</dd>
     </dl>
@@ -2232,7 +2232,7 @@ faq(){
   ${q("How does the £50 deposit work?", `<p>It holds your child's founding place. We give it back after their first month. If we don't launch, or your child doesn't start with us, you get it back in full. If you change your mind, tell us before their first session and we'll refund it.</p>`)}
   ${q("Can I cancel my membership?", `<p>Yes, any time. There's no minimum term.</p>`)}
   ${q("What if my child misses a session?", `<p>Members can book a make-up session in another slot, so you don't lose out.</p>`)}
-  ${q("What's the difference between the group and the small group?", `<p>Both have the same three-hour session, skills and Social hour. The group has up to 40 children with one adult for every 10, for £119 a month. The small group has up to 20 children with one adult for every 5, for £149 a month, for children who'd like more support. We'll help you choose on your get-to-know-you call.</p>`)}
+  ${q("What's the difference between the group and the small group?", `<p>Both have the same three-hour session, skills and Social hour. The group has up to 40 children with one adult for every 10, for £25 a session. The small group has up to 20 children with one adult for every 5, for £30 a session, for children who'd like more support. We'll help you choose on your get-to-know-you call.</p>`)}
   ${q("What about lunch?", `<p>Please pack your child a lunch, with no nuts. There's a 20-minute lunch break, and our team eats with the children. Tell us about any allergies on your get-to-know-you call.</p>`)}
   ${q("What is The Social?", `<p>The last hour of every session. It's open time: your child can hang out, play board and card games, build something or try whatever they like. It's screen-free, and our adults are in the room the whole time.</p>`)}
   ${q("Is there an app?", `<p>Yes. The Maverick Mind app launches in September 2027, so your child can practise for ten minutes a day at home. It's included in both memberships. <a href="#the-app">About the app</a>.</p>`)}
@@ -2463,13 +2463,13 @@ fees(){
   return `
 <section class="stack">
   <span class="eyebrow">Fees and booking terms</span>
-  <h1>Two ways to join. Every session included.</h1>
+  <h1>Two ways to join. One simple price per session.</h1>
   <p class="lede">We've kept prices as low as we can while keeping groups well staffed. If cost is a barrier, please <a href="#contact">talk to us</a>.</p>
 </section>
 <section class="two">
   <div class="stack">
     <span class="eyebrow">Group membership</span>
-    <h2>£119 a month</h2>
+    <h2>£25 a session</h2>
     <p>Up to 40 children, one adult for every 10.</p>
     <ul class="ticks">
       <li>Every weekly three-hour session</li>
@@ -2478,11 +2478,11 @@ fees(){
       <li>The Maverick Mind app, from September 2027</li>
       <li>No minimum term. Cancel any time.</li>
     </ul>
-    <p>About £27 a session. Months with five sessions cost the same.</p>
+    <p>Paid monthly for that month's sessions: £100 in a four-week month, £125 in a five-week month.</p>
   </div>
   <div class="stack">
     <span class="eyebrow">Small group membership</span>
-    <h2>£149 a month</h2>
+    <h2>£30 a session</h2>
     <p>Up to 20 children, one adult for every 5.</p>
     <ul class="ticks">
       <li>Every weekly three-hour session</li>
@@ -2491,18 +2491,30 @@ fees(){
       <li>The Maverick Mind app, from September 2027</li>
       <li>No minimum term. Cancel any time.</li>
     </ul>
-    <p>About £34 a session. Months with five sessions cost the same.</p>
+    <p>Paid monthly for that month's sessions: £120 in a four-week month, £150 in a five-week month.</p>
   </div>
 </section>
 <section class="stack">
   <span class="eyebrow">Pay as you go</span>
-  <h2>£30 a session</h2>
-  <p>Book the sessions you want, with no commitment. One-to-one support where needed, at no extra cost.</p>
+  <h2>Same price, session by session</h2>
+  <p>£25 a session for the group, or £30 for the small group. Book the sessions you want, with no commitment. One-to-one support where needed, at no extra cost.</p>
 </section>
 <section class="stack">
   <span class="eyebrow">The Maverick Mind app</span>
   <h2>£19.99 a month on its own</h2>
   <p>Included in both memberships. Pay-as-you-go families, and anyone who'd like the app without sessions, can subscribe through the App Store or Google Play from September 2027. <a href="#the-app">About the app</a>.</p>
+</section>
+<section class="two">
+  <div class="stack">
+    <span class="eyebrow">Brothers and sisters</span>
+    <h2>25% off</h2>
+    <p>Each brother or sister who joins gets 25% off their sessions.</p>
+  </div>
+  <div class="stack">
+    <span class="eyebrow">Bursary places</span>
+    <h2>3 in every group of 40</h2>
+    <p>For families who'd find the cost hard. <a href="#contact">Talk to us</a> in confidence.</p>
+  </div>
 </section>
 <section class="stack">
   <h2>Every option includes</h2>
@@ -2514,10 +2526,10 @@ fees(){
 </section>
 <section class="stack">
   <h2>Booking terms</h2>
-  <p class="updated">Last updated: 1 November 2026. We take payment by card.</p>
+  <p class="updated">Last updated: 3 December 2026. We take payment by card.</p>
   <div class="faq">
     ${t("Founding place deposit: £50",`<ul><li>Holds your child's founding place. Once we've confirmed it, we send a secure link to pay by card.</li><li>We refund it after your child's first month.</li><li>If we don't launch, or your child doesn't start with us, we refund it in full.</li><li>Changed your mind? Tell us before your child's first session and we'll refund it.</li><li>Refunds go back to your card within 10 working days.</li></ul>`)}
-    ${t("Membership",`<ul><li>Taken by card on the same date each month, from your child's first session.</li><li><b>Cancel any time.</b> Your membership ends at the end of the month you've paid for, and you won't be charged again.</li><li><b>Missed a session?</b> Book a make-up session in another slot within 4 weeks, if places are free.</li></ul>`)}
+    ${t("Membership",`<ul><li>Taken by card at the start of each month, for that month's sessions, from your child's first session.</li><li><b>Cancel any time.</b> Your membership ends at the end of the month you've paid for, and you won't be charged again.</li><li><b>Missed a session?</b> Book a make-up session in another slot within 4 weeks, if places are free.</li></ul>`)}
     ${t("Pay as you go",`<ul><li>Paid by card when you book, by secure link.</li><li>Cancel at least 48 hours before for a full refund or a credit.</li><li>With less notice we can't usually refund, because we've arranged staff for your child. If we fill the place, you get a credit.</li><li>If your child is ill on the day, tell us before the session starts and we'll offer a credit.</li></ul>`)}
     ${t("If we need to cancel",`<p>Members get a make-up session or a refund for that week. Pay-as-you-go families get a full refund or credit, whichever you prefer.</p>`)}
     ${t("If sessions aren't right for your child",`<p>We'll talk with you about what we can change. If we agree together that sessions aren't right, we'll refund any sessions you've paid for and not used.</p>`)}
@@ -2560,7 +2572,7 @@ reserve(){
       <li><span>A short questionnaire and a get-to-know-you call about your child.</span></li>
       <li><span>We build their plan, with a named host as their go-to adult.</span></li>
     </ol>
-    <p>Then it's £119 a month for the group, or £149 for the small group. <a href="#fees">Fees and booking terms</a>.</p>
+    <p>Then it's £25 a session for the group, or £30 for the small group, paid monthly. <a href="#fees">Fees and booking terms</a>.</p>
   </div>
 </section>
 <section class="centre">
