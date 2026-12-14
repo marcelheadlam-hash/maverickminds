@@ -332,6 +332,17 @@ html.calm footer{border-top-color:var(--line)}
 @media (max-width:600px){.hero-solo::after{width:110px;height:110px;right:-55px;bottom:-75px}}
 .hero-solo .stack{max-width:none}
 .hero-film{margin:0;position:relative}
+.timeline{list-style:none;margin:8px 0 0;padding:0;max-width:720px}
+.timeline li{position:relative;padding:0 0 22px 34px}
+.timeline li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--accent)}
+.timeline li::after{content:"";position:absolute;left:7px;top:26px;bottom:0;width:2px;background:var(--line)}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:last-child::after{display:none}
+.timeline li:last-child::before{background:var(--spark);box-shadow:0 0 0 2px var(--spark)}
+.tl-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.tl-head b{font-family:var(--display,inherit);font-size:1.15rem}
+.tl-time{font-size:.82rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.timeline p{margin:4px 0 0}
 .quads{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .quads .card:hover{transform:none}
 .quads .chips{justify-content:flex-start;margin-top:0}
@@ -2010,17 +2021,16 @@ sessions(){
 <section class="stack">
   <h2>What happens in a session</h2>
   <p>Every session follows the same shape, so it feels familiar from week one. Three hours in total.</p>
-  <div class="faq">
-    <details open><summary>See it step by step</summary><div><ul class="ticks">
-      ${M("10 minutes","Arrive and settle","A calm start. Delays happen, and nobody misses out.")}
-      ${M("1 hour","Level Up","A hands-on lesson on one of our 12 skills: a hook to spark curiosity, teaching, a short video with questions, then practice. Standing, moving and fidgeting are always fine. Some weeks include a guest speaker, always with our team in the room.")}
-      ${M("15 minutes","My card","Each child opens this week's skill card on their phone and types how they'll use it, answering the same three questions every week. It's saved on their phone, so they can look back at it.")}
-      ${M("15 minutes","Team games","Team-based games, up and moving, built so everyone has a role. No knockouts and nobody left on the bench, so everyone plays and everyone gets better.")}
-      ${M("20 minutes","Lunch","A packed lunch from home, eaten together with our team.")}
-      ${M("1 hour","The Social","Open time. They can hang out, play board and card games, build something or try whatever they like. Our adults are in the room the whole time.")}
-      ${M("At pickup","Your update","We share how today went, including who they've started to bond with.")}
-    </ul></div></details>
-  </div>
+  <h3>See it step by step</h3>
+  <ol class="timeline">
+    <li><div class="tl-head"><b>Arrive and settle</b><span class="tl-time">10 minutes</span></div><p>No rush at the door. If you're running late, your child hasn't missed anything.</p></li>
+    <li><div class="tl-head"><b>Level Up</b><span class="tl-time">1 hour</span></div><p>One of our 12 skills, learned by doing. It opens with a hook, then a short lesson, a video to pick apart, and time to try it for themselves. Standing, moving and fidgeting are always fine. Some weeks a guest speaker joins, always with our team in the room.</p></li>
+    <li><div class="tl-head"><b>My card</b><span class="tl-time">15 minutes</span></div><p>Your child opens this week's skill card on their phone and types how they'll use it. The same three questions every week, saved so they can look back.</p></li>
+    <li><div class="tl-head"><b>Team games</b><span class="tl-time">15 minutes</span></div><p>Up and moving. Everyone has a role, nobody is knocked out and nobody sits on the bench.</p></li>
+    <li><div class="tl-head"><b>Lunch</b><span class="tl-time">20 minutes</span></div><p>A packed lunch from home, eaten together with our team.</p></li>
+    <li><div class="tl-head"><b>The Social</b><span class="tl-time">1 hour</span></div><p>Their hour. Hang out, play board and card games, build something or try something new. Our adults are in the room the whole time.</p></li>
+    <li><div class="tl-head"><b>Your update</b><span class="tl-time">At pickup</span></div><p>We tell you how today went, and who they've started to bond with.</p></li>
+  </ol>
 </section>
 <section class="stack">
   <h2>Two ways to join</h2>
