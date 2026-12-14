@@ -2805,6 +2805,23 @@ function heroFilm(){
       if(v.dataset.paused==="1") start(); else { setBtn(true); v.pause(); }
     });
   }
+  /* The browser picks the phone or desktop film only on first load. If the window later crosses 640px, pick again so the film matches its frame. */
+  if(!v.dataset.mq){
+    v.dataset.mq="1";
+    const mq = matchMedia("(max-width: 640px)");
+    const swap = () => {
+      if(!v.isConnected){ if(mq.removeEventListener) mq.removeEventListener("change", swap); return; }
+      const t = v.currentTime;
+      v.poster = mq.matches ? "img/hero-story-mobile.jpg" : "img/hero-story-desktop.jpg";
+      if(img) img.src = v.poster;
+      v.load();
+      v.addEventListener("loadedmetadata", () => {
+        if(t < v.duration) v.currentTime = t;
+        if(!v.hidden && v.dataset.paused!=="1") v.play().catch(()=>{});
+      }, { once:true });
+    };
+    if(mq.addEventListener) mq.addEventListener("change", swap); else mq.addListener(swap);
+  }
 }
 function setCalm(on){
   document.documentElement.classList.toggle("calm", on);
