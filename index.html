@@ -332,7 +332,10 @@ html.calm footer{border-top-color:var(--line)}
 @media (max-width:600px){.hero-solo::after{width:110px;height:110px;right:-55px;bottom:-75px}}
 .hero-solo .stack{max-width:none}
 .hero-film{margin:0;position:relative}
-.ticks .try{display:block;font-style:italic;color:var(--muted);margin-top:2px}
+.quads{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.quads .card:hover{transform:none}
+.quads .chips{justify-content:flex-start;margin-top:0}
+@media (max-width:640px){.quads{grid-template-columns:1fr}}
 @media (max-width:820px){.grid.commit{grid-template-columns:1fr}}
 .hero-film video,.hero-film-still{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;background:#FFFAF4;box-shadow:6px 6px 0 var(--ink)}
 @media (max-width:640px){.hero-film video,.hero-film-still{aspect-ratio:9/16}}
@@ -1940,21 +1943,45 @@ sessions(){
 </section>
 <section class="stack">
   <h2>What they learn</h2>
-  <p>Twelve skills in four strands, three weeks each, in the same order for every group. Each strand builds skills employers ask for: Know yourself (adapting), Work with people (listening, speaking, teamwork, leadership), Get things done (planning) and Ready for the world (problem solving, creativity).</p>
-  <ul class="ticks">
-    <li><b>Feelings and calm</b> (Know yourself): naming feelings, handling pressure and having a plan to calm down<span class="try">Try it: Build a calm-down plan, then test it when a game's rules suddenly change.</span></li>
-    <li><b>Understanding my brain</b> (Know yourself): how every brain works differently, their strengths, speaking up for themselves<span class="try">Try it: Write a one-page guide to how you work best.</span></li>
-    <li><b>Bouncing back</b> (Know yourself): coping when plans change, trying new things, learning from setbacks<span class="try">Try it: The Plan B challenge: halfway through, we change the brief.</span></li>
-    <li><b>Talking and listening</b> (Work with people): speaking clearly, listening well, telling a story, writing a clear message, presenting an idea<span class="try">Try it: Tell a one-minute story with a clear start, a turn and an ending.</span></li>
-    <li><b>Working as a team</b> (Work with people): joining in, sharing the work, fixing a falling-out<span class="try">Try it: Act out a falling-out and find three ways to fix it.</span></li>
-    <li><b>Leading and persuading</b> (Work with people): taking a role, making a fair case, agreeing a decision together<span class="try">Try it: Persuade the group to pick your plan, fairly.</span></li>
-    <li><b>Planning my time</b> (Get things done): planners, priorities, deadlines, getting somewhere on your own<span class="try">Try it: Plan a real journey across London on a £10 budget.</span></li>
-    <li><b>Making a start</b> (Get things done): setting a goal, starting without a reminder, keeping going<span class="try">Try it: Pick a goal and take the first step before the session ends.</span></li>
-    <li><b>Keeping my word</b> (Get things done): being on time, being honest, finishing what you start<span class="try">Try it: Make one promise to the group and keep it until next week.</span></li>
-    <li><b>Thinking it through</b> (Ready for the world): coming up with ideas, breaking down a problem, weighing options, checking a claim<span class="try">Try it: Three checks: is this headline true?</span></li>
-    <li><b>Living with tech and AI</b> (Ready for the world): using AI well, spotting fake content, simple data, staying safe online, a healthy balance with screens<span class="try">Try it: Real or AI? Spot the fakes before the other team.</span></li>
-    <li><b>Money and how businesses work</b> (Ready for the world): spending and saving, how a business makes money, what customers want<span class="try">Try it: Price a product and pitch it to the other team.</span></li>
-  </ul>
+  <p>Twelve skills in four strands. Each skill runs for three weeks, and every group follows the same order. The skills are the same from Year 7 to Year 11. The challenge grows with your child.</p>
+  <div class="quads">
+    <div class="card">
+      <h3>Know yourself</h3>
+      <span class="chips"><span>Adapting</span></span>
+      <ul class="ticks">
+        <li><b>Feelings and calm:</b> handling pressure, whatever is causing it.</li>
+        <li><b>Understanding my brain:</b> knowing how you work best, and asking for what you need.</li>
+        <li><b>Bouncing back:</b> recovering from a setback and going again.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Work with people</h3>
+      <span class="chips"><span>Listening</span><span>Speaking</span><span>Teamwork</span><span>Leadership</span></span>
+      <ul class="ticks">
+        <li><b>Talking and listening:</b> getting your point across, and hearing other people's.</li>
+        <li><b>Working as a team:</b> doing your part and sorting out disagreements.</li>
+        <li><b>Leading and persuading:</b> making a fair case and bringing people with you.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Get things done</h3>
+      <span class="chips"><span>Planning</span></span>
+      <ul class="ticks">
+        <li><b>Planning my time:</b> deciding what matters and meeting deadlines.</li>
+        <li><b>Making a start:</b> setting a goal and starting without being asked.</li>
+        <li><b>Keeping my word:</b> being someone people can rely on.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Ready for the world</h3>
+      <span class="chips"><span>Problem solving</span><span>Creativity</span></span>
+      <ul class="ticks">
+        <li><b>Thinking it through:</b> solving problems and judging what's true.</li>
+        <li><b>Living with tech and AI:</b> using AI well and staying in control online.</li>
+        <li><b>Money and how businesses work:</b> managing money, and understanding how businesses earn it.</li>
+      </ul>
+    </div>
+  </div>
   <ul class="ticks">
     <li><b>Autumn term:</b> Feelings and calm, understanding my brain, talking and listening, planning my time</li>
     <li><b>Spring term:</b> Bouncing back, working as a team, making a start, thinking it through</li>
