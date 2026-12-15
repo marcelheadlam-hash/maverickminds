@@ -2366,46 +2366,90 @@ complaints(){
 },
 schools(){
   return `
-<section class="stack">
-  <span class="eyebrow">For SENCOs, PSHE and pastoral leads</span>
-  <h1>Teachers are the heroes. We're the backup.</h1>
-  <p class="lede">We run a weekly youth club outside school for every young person in Years 7 to 11 (Key Stage 3 and 4), including those with ADHD, autism, or both (AuDHD). They learn 12 skills to succeed, from handling big feelings to how businesses work, with extra support around the move to secondary school. No diagnosis needed. The skills they practise with us, like regulating emotions and handling change, go back into your classroom with them.</p>
+<section class="two" style="align-items:center">
+  <div class="stack">
+    <span class="eyebrow">For enrichment leads, heads of year and SENCOs</span>
+    <h1>A life skills club for your enrichment timetable.</h1>
+    <p class="lede">Maverick Minds brings one hour a week of hands-on life skills to Key Stage 3 and 4, after school, from September 2027. Built for every brain, including ADHD and autism. No diagnosis needed.</p>
+    <p><a class="btn solid" href="#contact" data-topic="I'm from a school or SENCO">Book a 20-minute call</a> <a class="btn" href="#schools" onclick="document.getElementById('schools-sample').scrollIntoView();return false">See a sample session</a></p>
+  </div>
+  <div class="stack" style="gap:10px;background:var(--surface);border:2px solid var(--ink);border-radius:24px;padding:20px" role="img" aria-label="An example enrichment timetable with Maverick Minds in a one-hour after-school slot">
+    <span class="eyebrow">Enrichment timetable · Key Stage 3 and 4</span>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 14px;background:var(--bg);border-radius:12px;color:var(--muted)"><span>Coding club</span><span>15:20 – 16:20</span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 14px;background:var(--bg);border-radius:12px;color:var(--muted)"><span>Netball</span><span>15:20 – 16:30</span></div>
+    <div style="padding:14px;background:var(--sec);color:#fff;border-radius:14px">
+      <div style="display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:1.1em"><span>Maverick Minds</span><span>15:20 – 16:20</span></div>
+      <div>Life skills · Years 7 to 11 · your room</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 14px;background:var(--bg);border-radius:12px;color:var(--muted)"><span>Choir</span><span>15:25 – 16:20</span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 14px;background:var(--bg);border-radius:12px;color:var(--muted)"><span>Art club</span><span>15:15 – 16:15</span></div>
+  </div>
 </section>
 <section class="stack">
-  <h2>How we can work together</h2>
+  <h2>Twelve skills that sit between subjects</h2>
+  <p class="lede">Your timetable has clubs for sport, music and coding. This one is for handling pressure, working in a team and getting started without a reminder. Each skill runs for three weeks.</p>
   <div class="grid four">
-    <div class="card"><h3>Tell your families about us</h3><p>Share our website or ask us for a flyer. Families sign up themselves, so there's no referral form to fill in.</p></div>
-    <div class="card"><h3>Share what works</h3><p>With a parent's consent, we can share the strategies that help a child with us, and you can share what helps at school.</p></div>
-    <div class="card"><h3>Skills you already recognise</h3><p>Our skills cover all eight in the <a href="https://www.skillsbuilder.org/global/universal-framework" target="_blank" rel="noopener">Skills Builder Universal Framework</a>: listening, speaking, problem solving, creativity, adapting, planning, leadership and teamwork. We add feelings, self-understanding, reliability, AI and money. Our termly careers days, with guest speakers, are planned around Gatsby Benchmark 5 (encounters with employers), so they can sit alongside your careers programme. We're not affiliated with Skills Builder or the Gatsby Foundation.</p></div>
-    <div class="card"><h3>Back up your PSHE lessons</h3><p>We cover feelings, friendships, money and online safety in small groups, so children get more time to practise what you've started in class.</p></div>
-    <div class="card"><h3>Help Year 7s settle in</h3><p>Let your Year 7 families know about us, so their child has somewhere steady through the first years at secondary, when everything changes at once.</p></div>
-    <div class="card"><h3>Help us hear from families</h3><p>Share a short invitation with parents and carers for a 20 to 30 minute informal chat, in person, by phone or online. We can send you a parent-friendly flyer. Conversations are confidential and voluntary.</p></div>
-    <div class="card"><h3>Shape our youth club</h3><p>Tell us what you see in your school community. <a href="#contact">Get in touch</a> for a short call, or answer our <a href="#survey">questionnaire</a>, which has questions just for school staff.</p></div>
+    <div class="card"><h3>Know yourself</h3><p>Feelings and calm</p><p>Understanding my brain</p><p>Bouncing back</p></div>
+    <div class="card"><h3>Work with people</h3><p>Talking and listening</p><p>Working as a team</p><p>Leading and persuading</p></div>
+    <div class="card"><h3>Get things done</h3><p>Planning my time</p><p>Making a start</p><p>Keeping my word</p></div>
+    <div class="card"><h3>Ready for the world</h3><p>Thinking it through</p><p>Living with tech and AI</p><p>Money and how businesses work</p></div>
+  </div>
+  <p>The skills cover all eight in the <a href="https://www.skillsbuilder.org/global/universal-framework" target="_blank" rel="noopener">Skills Builder Universal Framework</a>: listening, speaking, problem solving, creativity, adapting, planning, leadership and teamwork. We're not affiliated with Skills Builder.</p>
+</section>
+<section class="stack">
+  <h2>How it works in your school</h2>
+  <div class="grid">
+    <div class="card"><h3>1. You choose the slot</h3><p>One hour after school, on the day that suits your timetable. We need a classroom and a screen with sound.</p></div>
+    <div class="card"><h3>2. We bring the rest</h3><p>Our staff, the session plan and all the materials. Your team doesn't plan, cover or mark anything.</p></div>
+    <div class="card"><h3>3. Students sign up</h3><p>Open to every student in Years 7 to 11. We agree the group size with you. Nothing is tracked or graded.</p></div>
+  </div>
+</section>
+<section class="two" id="schools-sample">
+  <div class="stack">
+    <span class="eyebrow">A sample hour · 60 minutes</span>
+    <h2>Bouncing back, week one</h2>
+    <p>It won't feel like a lesson. Students move, build and talk about made-up characters. Nobody has to share anything personal, and everyone has the right to pass.</p>
+  </div>
+  <div class="stack" style="gap:10px">
+    <div style="display:flex;gap:16px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 18px"><div style="flex:0 0 104px;font-weight:700;color:var(--sec)">0 – 5 min</div><div><b>Line vote.</b> "Stress is always bad." Stand where you agree.</div></div>
+    <div style="display:flex;gap:16px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 18px"><div style="flex:0 0 104px;font-weight:700;color:var(--sec)">5 – 13 min</div><div><b>One short video.</b> What stress is, and why bodies do it.</div></div>
+    <div style="display:flex;gap:16px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 18px"><div style="flex:0 0 104px;font-weight:700;color:var(--sec)">13 – 28 min</div><div><b>Body map and cup challenge.</b> Groups draw what stress does, then feel the difference between a little pressure and too much.</div></div>
+    <div style="display:flex;gap:16px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 18px"><div style="flex:0 0 104px;font-weight:700;color:var(--sec)">28 – 52 min</div><div><b>Character cards.</b> Six young people, six worries. Which of their strategies help now, and which help later?</div></div>
+    <div style="display:flex;gap:16px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 18px;background:var(--pop-soft)"><div style="flex:0 0 104px;font-weight:700;color:var(--sec)">52 – 60 min</div><div><b>Try it this week.</b> A private note, then one small thing to practise before next time.</div></div>
   </div>
 </section>
 <section class="two">
   <div class="stack">
-    <h2>What we are</h2>
+    <h2>Built for every brain</h2>
+    <p>Every brain works differently, and different isn't a negative. The room is set up so more students can join in.</p>
     <ul class="ticks">
-      <li>Weekly three-hour sessions, with one adult for every 8 children in the group and every 5 in the small group</li>
-      <li>Every member of staff holds an Enhanced DBS check</li>
-      <li>A named Designated Safeguarding Lead, and a clear <a href="#safeguarding">safeguarding policy</a></li>
-      <li>Sessions inspired by SCERTS and TEACCH, with a structured <a href="#sessions">Level Up curriculum</a></li>
-      <li>Staff trained in autism, ADHD and sensory needs. We're building a panel of advisers</li>
+      <li>The same shape every week, so students know what's coming</li>
+      <li>A quiet space to reset, any time, no questions asked</li>
+      <li>Activities that don't need talking</li>
+      <li>Staff trained in autism, ADHD and sensory needs</li>
     </ul>
   </div>
   <div class="stack">
-    <h2>What we're not</h2>
+    <h2>Safe to have on site</h2>
+    <ul class="ticks">
+      <li>Every member of staff holds an Enhanced DBS check</li>
+      <li>A named Designated Safeguarding Lead, and a published <a href="#safeguarding">safeguarding policy</a></li>
+      <li>We follow your safeguarding and visitor procedures</li>
+    </ul>
+    <h3>What we're not</h3>
     <ul class="ticks crosses">
       <li>A replacement for SEN support, an EHC plan or CAMHS</li>
       <li>Alternative provision during the school day</li>
       <li>A diagnostic service</li>
     </ul>
-    <p>We'll never share anything about a child without their parent's consent, unless we have a safeguarding concern.</p>
   </div>
 </section>
+<section class="stack">
+  <h2>New, and honest about it</h2>
+  <p>Maverick Minds opens in September 2027, so we have no results or quotes to show you yet. What we can show you is a full session plan, minute by minute, and the sources behind it. Ask us for one on a call.</p>
+</section>
 <section class="cta-band">
-  <div class="stack"><span class="eyebrow">Work with us</span><h2>Want flyers, a chat or a visit?</h2></div>
+  <div class="stack"><span class="eyebrow">Work with us</span><h2>Want us on your timetable for September 2027?</h2><p>Tell us your school and the slot you have in mind. We'll reply with times for a 20-minute call.</p></div>
   <a class="btn solid" href="#contact" data-topic="I'm from a school or SENCO">Get in touch</a>
 </section>`;
 },
