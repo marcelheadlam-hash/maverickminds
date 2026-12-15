@@ -2350,6 +2350,24 @@ complaints(){
   <p>We keep a confidential record of every complaint and what we did about it, and we use them to improve our sessions.</p>
 </div></article>`;
 },
+book(){
+  return `
+<section class="stack">
+  <span class="eyebrow">For schools</span>
+  <h1>Book a 20-minute call.</h1>
+  <p class="lede">Pick a time that suits you. We'll meet on Google Meet and talk through your timetable, your students and what a term with Maverick Minds looks like.</p>
+</section>
+<section class="stack">
+  <div style="background:var(--surface);border:2px solid var(--line);border-radius:20px;overflow:hidden">
+    <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Q7NJneP6ST56XNxGj3_PksiuVt0BrAOGIM4HaN8ZZKxuP7KtLdV43Y9Y3NHP08bGJmh67IM-Z?gv=true" title="Choose a time for a 20-minute call with Maverick Minds" loading="lazy" style="border:0;width:100%;height:720px;display:block"></iframe>
+  </div>
+  <p>Calendar not loading? <a href="https://calendar.app.google/UkpdYFtpxGkNsYm8A" target="_blank" rel="noopener">Open the booking page in a new tab</a>, or <a href="#contact" data-topic="I'm from a school or SENCO">send us a message</a> and we'll find a time.</p>
+</section>
+<section class="cta-band">
+  <div class="stack"><span class="eyebrow">Not sure yet?</span><h2>See what we'd bring to your school</h2></div>
+  <a class="btn solid" href="#schools">Back to For schools</a>
+</section>`;
+},
 schools(){
   return `
 <section class="two" style="align-items:center">
@@ -2357,7 +2375,7 @@ schools(){
     <span class="eyebrow">For enrichment, extended curriculum and co-curricular leads</span>
     <h1>A life skills club for your enrichment timetable.</h1>
     <p class="lede">Maverick Minds brings one hour a week of hands-on life skills to Key Stage 3 and 4, after school, from September 2027. It fits whatever you call your programme: enrichment, extended curriculum or co-curricular. Built for every brain, including ADHD and autism. No diagnosis needed.</p>
-    <p><a class="btn solid" href="#contact" data-topic="I'm from a school or SENCO">Book a 20-minute call</a> <a class="btn" href="#schools" onclick="document.getElementById('schools-sample').scrollIntoView();return false">See a sample session</a></p>
+    <p><a class="btn solid" href="#book">Book a 20-minute call</a> <a class="btn" href="#schools" onclick="document.getElementById('schools-sample').scrollIntoView();return false">See a sample session</a></p>
   </div>
   <div class="stack" style="gap:10px;background:var(--surface);border:2px solid var(--ink);border-radius:24px;padding:20px" role="img" aria-label="An example enrichment timetable with Maverick Minds in a one-hour after-school slot">
     <span class="eyebrow">Enrichment timetable · Key Stage 3 and 4</span>
@@ -2451,8 +2469,8 @@ schools(){
   <p>Maverick Minds opens in September 2027, so we have no results or quotes to show you yet. What we can show you is a full session plan, minute by minute, and the sources behind it. Ask us for one on a call.</p>
 </section>
 <section class="cta-band">
-  <div class="stack"><span class="eyebrow">Work with us</span><h2>Want us on your timetable for September 2027?</h2><p>Tell us your school and the slot you have in mind. We'll reply with times for a 20-minute call.</p></div>
-  <a class="btn solid" href="#contact" data-topic="I'm from a school or SENCO">Get in touch</a>
+  <div class="stack"><span class="eyebrow">Work with us</span><h2>Want us on your timetable for September 2027?</h2><p>Pick a time that suits you for a 20-minute call. We'll talk through your school and the slot you have in mind.</p></div>
+  <a class="btn solid" href="#book">Book a 20-minute call</a>
 </section>`;
 },
 fees(){
@@ -2685,7 +2703,7 @@ function route(){
   setupListen();
   setupMotion();
   heroFilm();
-  const SEC = {"adhd-autism":"learn",reserve:"sessions",contact:"trust",fees:"sessions",schools:"team",complaints:"trust",story:"sessions",survey:"team",home:"sessions",sessions:"sessions",faq:"sessions",library:"learn",famous:"learn",team:"team",safeguarding:"trust",privacy:"trust",accessibility:"trust"};
+  const SEC = {"adhd-autism":"learn",reserve:"sessions",contact:"trust",fees:"sessions",schools:"team",book:"team",complaints:"trust",story:"sessions",survey:"team",home:"sessions",sessions:"sessions",faq:"sessions",library:"learn",famous:"learn",team:"team",safeguarding:"trust",privacy:"trust",accessibility:"trust"};
   $("#app").dataset.sec = SEC[page] || "sessions";
   document.querySelectorAll("[data-form] [id]").forEach(el=>{
     if(!(el.id in DRAFT)) return;
