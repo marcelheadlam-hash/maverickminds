@@ -142,7 +142,7 @@ section+section{margin-top:64px}
 .hero-note .row{display:flex;gap:16px;align-items:baseline}
 .hero-note .k{font-family:var(--display);font-weight:700;font-size:1.6rem;color:var(--accent);flex:0 0 4.4ch;white-space:nowrap;font-variant-numeric:tabular-nums}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:999px;border:2px solid var(--accent);color:var(--accent);transition:transform .15s}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:12.5px 22px;border-radius:999px;border:2px solid var(--accent);color:var(--accent);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.solid{background:var(--accent);color:var(--on-accent)}
 .spark{background:var(--pop-soft);color:var(--ink);border-left:5px solid var(--pop);padding:14px 18px;border-radius:0 12px 12px 0}
@@ -164,7 +164,7 @@ section+section{margin-top:64px}
 .tools{display:flex;flex-direction:column;gap:14px;margin-block:24px}
 .search{width:100%;font:inherit;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{font:inherit;font-size:.9rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip{font:inherit;font-size:.9rem;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
 .key{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
 .key span{display:flex;gap:8px;align-items:center}
@@ -436,7 +436,7 @@ html.calm .hero-film-btns{display:none}
 .flip-hint{font-size:.8rem;color:var(--muted);margin-top:auto}
 .flip.flipped .flip-inner{transform:rotateY(180deg)}
 .flip-inner:focus-visible{outline:3px solid var(--sec);outline-offset:3px;border-radius:16px}
-.flip-src{font-size:.9rem}
+.flip-src{font-size:.9rem;display:inline-block;padding-block:11px}
 @media (max-width:980px){.flips{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.flips{grid-template-columns:1fr}}
 /* steps progress */
@@ -487,60 +487,19 @@ html.calm .hero-logo{box-shadow:none}
 .why-belief{margin:0;padding:22px 26px;border-left:6px solid var(--sec);background:var(--sec-soft);border-radius:0 18px 18px 0;font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.3;text-wrap:pretty}
 .why-sources{margin:0;padding-left:1.3em;font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
 @media (max-width:820px){.why-grid{grid-template-columns:1fr}}
-/* questionnaire */
-.who{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.who legend{font-family:var(--display);font-weight:700;font-size:1.3rem;margin-bottom:12px;text-align:center;width:100%}
-.who-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.who-card{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;background:var(--surface)}
-.who-card input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--sec)}
-.who-card b{display:block;font-size:1.1rem}
-.who-card small{color:var(--muted);font-size:.9rem}
-.who-card:has(input:checked){border-color:var(--sec);background:var(--sec-soft)}
-.survey[data-who="teacher"] [data-only="parent"]{display:none}
-.survey[data-who="teacher"] [data-who="parent"]{display:none}
-.survey[data-who="parent"] [data-who="teacher"]{display:none}
-.survey{max-width:760px;margin-inline:auto;min-height:440px;scroll-margin-top:100px}
-.qz-top{display:flex;align-items:center;gap:14px}
-.qz-bar{flex:1;height:10px;border-radius:999px;background:var(--sec-soft);overflow:hidden}
-.qz-fill{display:block;height:100%;width:0;background:var(--sec);border-radius:999px;transition:width .3s ease}
-.qz-count{font-size:.9rem;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.qz-step{display:none;flex-direction:column;gap:14px;flex:1}
-.qz-step.on{display:flex}
-.qz-group{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sec)}
-.survey .qz-q,.survey label.qz-q,.survey legend.qz-q{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.25;outline:none}
-.qz-step textarea{min-height:120px}
-.qz-chips{display:flex;flex-wrap:wrap;gap:8px}
-.qz-chip{cursor:pointer}
-.qz-chip input{position:absolute;opacity:0;width:1px;height:1px}
-.qz-chip span{display:inline-block;padding:8px 14px;border:2px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;font-size:.9rem}
-.qz-chip input:checked+span{border-color:var(--sec);background:var(--sec);color:#fff}
-.qz-chip input:checked+span::before{content:"✓ "}
-.qz-chip input:focus-visible+span{outline:3px solid var(--spark);outline-offset:2px}
-.qz-sub{font-weight:700;margin-top:4px}
-.qz-ex summary{cursor:pointer;color:var(--sec);font-weight:700;font-size:.9rem}
-.qz-ex p{margin-top:8px;background:var(--sec-soft);border-radius:12px;padding:12px 14px;font-style:italic}
-.qz-review{margin:0;display:flex;flex-direction:column;gap:10px}
-.qz-review div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:start}
-.qz-review dt{font-weight:700;font-size:.9rem}
-.qz-review dd{margin:0;grid-column:1;color:var(--muted);font-size:.9rem;white-space:pre-wrap}
-.qz-review dd.qz-skipped{font-style:italic}
-.qz-review button{grid-column:2;grid-row:1 / span 2;align-self:center}
-.qz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
-.qz-nav .btn[disabled]{opacity:.4;cursor:not-allowed}
-@media (prefers-reduced-motion: reduce){.qz-fill{transition:none}}
-html.calm .qz-fill{transition:none}
-.q-note{text-align:center}
-.q-group{font-size:1.1rem;color:var(--sec);margin-top:10px;padding-bottom:6px;border-bottom:2px solid var(--sec-soft)}
-.q label{display:flex;gap:12px;align-items:baseline;font-size:1rem}
-.q-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sec);color:#fff;display:grid;place-items:center;font-family:var(--display);font-size:.9rem;transform:translateY(5px)}
-@media (max-width:640px){.who-row{grid-template-columns:1fr}}
 .cta-band{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--sec-soft);border:2px solid var(--sec);border-radius:20px;padding:24px 28px}
 .cta-band .stack{gap:6px;flex:1 1 320px}
 
 /* ---- Colour = meaning: components take the section colour ---- */
 #app a{color:var(--sec)}
-#app .btn{border-color:var(--sec);color:var(--sec)}
-#app .btn.solid{background:var(--sec);border-color:var(--sec);color:#fff}
+/* Buttons keep one colour on every page, so the main action always looks the same */
+#app .btn{border-color:var(--accent);color:var(--accent)}
+#app .btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+/* Comfortable line length for running text */
+#app p:not([class]),#app li:not([class]),#app .lede,#app .faq details > div{max-width:70ch}
+.faq-group{display:flex;flex-direction:column;gap:12px}
+.faq-group + .faq-group{margin-top:40px}
+.faq-group h2{font-size:1.3rem}
 #app .eyebrow{color:var(--sec)}
 #app h1::after{content:"";display:block;width:64px;height:5px;border-radius:3px;background:var(--sec);margin-top:18px}
 .hero{background:var(--sec)}
@@ -619,7 +578,7 @@ nav.main a[aria-current="page"]::before{background:#fff}
       <span>Maverick <em>Minds</em></span>
     </a>
     <div class="bar-actions">
-      <a class="btn solid btn-sm" href="#join">Reserve a founding place</a>
+      <a class="btn solid btn-sm" id="bar-cta" href="#join">Reserve a founding place</a>
       <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -662,12 +621,7 @@ nav.main a[aria-current="page"]::before{background:#fff}
 
 <section class="wrap where" aria-labelledby="where-h">
   <h2 id="where-h">Where next?</h2>
-  <div class="where-row">
-    <a class="where-tile sec-sessions" href="#sessions"><span class="where-k">Sessions</span><span>How sessions work and founding places</span></a>
-    <a class="where-tile sec-learn" href="#library"><span class="where-k">Guides</span><span>Free, sourced guides for parents</span></a>
-    <a class="where-tile sec-learn" href="#adhd-autism"><span class="where-k">ADHD and autism</span><span>How the club works for your child</span></a>
-    <a class="where-tile sec-trust" href="#safeguarding"><span class="where-k">Safeguarding</span><span>How we keep your child safe</span></a>
-  </div>
+  <div class="where-row" id="where-row"></div>
 </section>
 
 
@@ -700,7 +654,6 @@ const FORMS = {
   waitlist:"https://formspree.io/f/xoejwqwe",
   reserve:"https://formspree.io/f/xoejwqwe",
   apply:"https://formspree.io/f/xppqrwaw",
-  survey:"https://formspree.io/f/xeaekqyy",
   contact:"https://formspree.io/f/xoejwqwe"
 };
 const CAT_ICON = {
@@ -1597,123 +1550,16 @@ function reserveForm(){
   <input type="hidden" name="_subject" value="New founding place reservation – Maverick Minds">
   <input type="text" name="_gotcha" class="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
   <h2>Reserve a founding place</h2>
-  <p class="hint">It takes about two minutes. Apart from the one optional question below, please don't include medical details here. We'll ask for anything we need privately, on your get-to-know-you call.</p>
+  <p class="hint">It takes about a minute. Please don't include medical details here. We'll ask for anything we need privately, on your get-to-know-you call.</p>
   ${field("rs-name","Your name",`<input id="rs-name" name="parent_name" autocomplete="name" required>`)}
   ${field("rs-email","Email address",`<input id="rs-email" name="email" type="email" autocomplete="email" required>`)}
-  ${field("rs-phone","Phone number (optional)",`<input id="rs-phone" name="phone" type="tel" autocomplete="tel">`)}
-  <fieldset class="field contact-pref"><legend>How would you like us to contact you?</legend><span class="hint">Choose as many as you like.</span><div class="pref-row"><label class="pref" for="rs-c-email"><input type="checkbox" id="rs-c-email" name="contact_preference" value="Email"> Email</label><label class="pref" for="rs-c-text"><input type="checkbox" id="rs-c-text" name="contact_preference" value="Text message"> Text message</label><label class="pref" for="rs-c-wa"><input type="checkbox" id="rs-c-wa" name="contact_preference" value="WhatsApp"> WhatsApp</label><label class="pref" for="rs-c-call"><input type="checkbox" id="rs-c-call" name="contact_preference" value="Phone call"> Phone call</label><label class="pref" for="rs-c-video"><input type="checkbox" id="rs-c-video" name="contact_preference" value="Video call"> Video call</label></div></fieldset>
-  ${field("rs-child","Your child's first name (optional)",`<input id="rs-child" name="child_first_name" autocomplete="off">`)}
   ${field("rs-year","Your child's school year",`<select id="rs-year" name="school_year" required><option value="">Choose one</option><option>Year 7</option><option>Year 8</option><option>Year 9</option><option>Year 10</option><option>Year 11</option><option>Another year</option></select>`, "Our youth club is for Years 7 to 11, in two groups: Key Stage 3 (Years 7 to 9) and Key Stage 4 (Years 10 and 11).")}
-  ${field("rs-nd","Which best describes your child? (optional)",`<select id="rs-nd" name="child_neurotype"><option value="">Choose one</option><option>ADHD</option><option>Has ASD</option><option>Has ADHD and ASD</option><option>Neither</option><option>Not sure</option><option>Prefer not to say</option></select>`, "Diagnosed or not. This helps us plan groups, and you don't have to answer.")}
-  <div class="field check"><input type="checkbox" id="rs-nd-consent" name="health_consent" value="Yes"><label for="rs-nd-consent">If you chose ADHD, ASD or both: I agree to Maverick Minds storing this as health information, only to plan groups and support. I can ask for it to be deleted at any time.</label></div>
   ${field("rs-area","Your postcode area",`<input id="rs-area" name="postcode_area" placeholder="For example, HA2" autocomplete="off" required>`, "Just the first part of your postcode. It helps us choose a venue that's easy to reach.")}
-  ${field("rs-format","Which would suit your child?",`<select id="rs-format" name="format_preference" required><option value="">Choose one</option><option>Group (up to 40 children, £25 a session)</option><option>Small group (up to 20 children, £30 a session)</option><option>Not sure yet</option></select>`, "We'll talk it through on your get-to-know-you call.")}
-  ${field("rs-time","Morning or afternoon session?",`<select id="rs-time" name="session_preference" required><option value="">Choose one</option><option>Morning</option><option>Afternoon</option><option>Either</option></select>`)}
-  ${field("rs-heard","How did you hear about us? (optional)",`<input id="rs-heard" name="heard_from">`)}
   ${consent("rs-consent")}
   <button type="submit" class="btn solid">Reserve my place</button>
   <p class="hint">If all 40 founding places have gone, we'll add you to our waiting list and tell you as soon as a place opens up.</p>
   <p class="form-msg" role="status" aria-live="polite"></p>
 </form>`;
-}
-const SURVEY = [
-  {group:"Strengths first"},
-  {name:"loves_and_strengths", chips:["Drawing and art", "Building and making", "Gaming", "Sport and moving", "Music", "Animals", "Coding and tech", "Reading and stories", "Kind and caring", "Funny", "Honest", "Great memory", "Solving problems"], example:"She can spend hours drawing her own comics, and she's always the first to notice when someone is left out.",
-   parent:"What does your child love, and what are they brilliant at?",
-   teacher:"What do the children love, and what are they brilliant at?"},
-  {group:"Skills for life"},
-  {name:"wish_school_taught", chips:["Handling big feelings", "Making friends", "Getting organised", "Coping with change", "Speaking up for themselves", "Money", "Using AI well", "Staying safe online", "Travelling on their own", "Looking after themselves"], example:"How to manage his time. He's bright, but homework turns into a battle every night because he can't plan it.",
-   parent:"What do you wish school taught your child?",
-   teacher:"What do you wish school had more time to teach?"},
-  {group:"Social situations"},
-  {name:"hardest_social_situations", chips:["Joining a group", "Making friends", "Keeping friends", "Group work", "Break and lunch times", "Busy places", "Jokes and sarcasm", "Falling out and making up", "Being misunderstood", "Group chats online"], example:"Break times. He doesn't know how to join a game, so he walks around the edge of the playground. Last week someone took his ball and he got so upset he was sent inside.",
-   parent:"What social situations does your child find hardest? Can you provide any recent examples of any difficult interactions?",
-   teacher:"What social situations do the children find hardest? Can you provide any recent examples of any difficult interactions?"},
-  {group:"Support so far"},
-  {name:"support_accessed", chips:["SEN support at school", "EHC plan", "CAMHS", "GP", "Private assessment", "Speech and language therapy", "Occupational therapy", "Medication", "Parent courses or groups", "A charity", "Nothing yet", "My child doesn't need extra support"], example:"School gave her a time-out card, which helped for a term until her teacher changed. The parent course from the council was the most useful thing so far.",
-   parent:"What type of support have you accessed so far, and what actually helped?",
-   teacher:"What type of support do they have access to, and what actually helped?"},
-  {name:"obstacles_to_support", chips:["Cost", "Waiting lists", "Location or travel", "Time", "Not knowing what's out there", "No diagnosis yet", "School didn't agree", "Paperwork", "My child didn't want to go", "Not needed"], example:"We've been on the CAMHS waiting list for 18 months, and the private options cost more than we can afford.",
-   parent:"What obstacles affected you accessing support for your child (cost, waiting lists, location, time)?",
-   teacher:"What obstacles affected the children accessing support (cost, waiting lists, location, time)?"},
-  {group:"You as a parent", only:"parent"},
-  {name:"hardest_as_parent", chips:["Mornings", "Meltdowns", "Getting support", "Talking to school", "Sleep", "Siblings", "Other people judging", "Time for myself", "Worrying about the future"], example:"Mornings. Getting out of the door on time takes everything I've got, and by 9am I feel like I've done a day's work.", only:"parent",
-   parent:"What is hardest for you as a parent day to day?"},
-  {name:"connected_to_other_parents", chips:["Very connected", "A little", "Not at all", "I'd like to be"], example:"Not really. I know one other mum from the school gate, but I'd love a group that understands.", only:"parent",
-   parent:"How connected do you feel to other parents in a similar situation?"},
-  {group:"Your ideas"},
-  {name:"great_service_looks_like", chips:["Small groups", "A calm space", "Trained staff", "Friends for my child", "Parent meet-ups", "Practical tips", "Regular updates", "Affordable", "Weekends", "After school"], example:"Somewhere he wants to go back to, with staff who get him, and a chance for me to meet parents going through the same thing.",
-   parent:"What would a great weekly club and parent community look like?",
-   teacher:"What would a great weekly club for young people look like?"},
-  {name:"other_comments", chips:[], example:"",
-   parent:"Any other comments?",
-   teacher:"Any other comments?"}
-];
-function surveyForm(){
-  let group = "";
-  const items = SURVEY.map(q=>{
-    if(q.group){ group = q.group; return ""; }
-    const only = q.only ? ` data-only="${q.only}"` : "";
-    const id = "sv-"+q.name;
-    const label = `<span data-who="parent">${q.parent}</span>${q.teacher?`<span data-who="teacher">${q.teacher}</span>`:""}`;
-    const chips = (q.chips||[]).length ? `<div class="qz-chips" role="group" aria-label="Quick answers">${q.chips.map((c,k)=>`<label class="qz-chip" for="${id}-c${k}"><input type="checkbox" id="${id}-c${k}" data-chip="${q.name}" value="${c}"><span>${c}</span></label>`).join("")}</div><input type="hidden" name="${q.name}_selected" id="${id}-sel">` : "";
-    const ex = q.example ? `<details class="qz-ex"><summary>Show me an example</summary><p>"${q.example}"</p></details>` : "";
-    const head = chips ? `<p class="qz-q" tabindex="-1">${label}</p><span class="hint">Tap any that fit, or write your own. Optional.</span>${chips}<label for="${id}" class="qz-sub">Anything to add, in your own words?</label>` : `<label for="${id}" class="qz-q" tabindex="-1">${label}</label><span class="hint">Optional. Skip it if you'd rather not answer.</span>`;
-    return `<div class="qz-step field q" data-q="${q.name}"${only}><span class="qz-group">${group}</span>${head}<textarea id="${id}" name="${q.name}" rows="${chips?4:6}"></textarea>${ex}</div>`;
-  }).join("");
-  return `<form class="form wide survey" id="survey" data-form="survey" data-who="" action="${FORMS.survey}" method="POST" novalidate>
-  <input type="hidden" name="form_type" value="Questionnaire">
-  <input type="hidden" name="_subject" value="New questionnaire response – Maverick Minds">
-  <input type="text" name="_gotcha" class="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <div class="qz-top">
-    <div class="qz-bar" role="progressbar" aria-label="Questionnaire progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="qz-fill"></span></div>
-    <span class="qz-count" aria-live="polite"></span>
-  </div>
-  <div class="qz-step">
-    <fieldset class="who">
-      <legend class="qz-q" tabindex="-1">First, which describes you?</legend>
-      <div class="who-row">
-        <label class="who-card" for="sv-role-parent"><input type="radio" id="sv-role-parent" name="respondent" value="Parent or carer" required><span><b>I'm a parent or carer</b><small>of a neurodivergent child</small></span></label>
-        <label class="who-card" for="sv-role-teacher"><input type="radio" id="sv-role-teacher" name="respondent" value="Teacher or school staff" required><span><b>I work in a school</b><small>teacher, teaching assistant or SENCO</small></span></label>
-      </div>
-    </fieldset>
-    <p class="hint q-note">One question at a time. Skip any you'd rather not answer, and go back whenever you like. Please don't include children's names.</p>
-    <p class="save-note" id="sv-save-note">Your answers are saved on this device as you go, so you can stop and come back later. <button type="button" class="linkish" id="sv-clear">Clear saved answers</button></p>
-  </div>
-  <div class="qz-step field age-q" data-only="parent" data-q="child_age"><span class="qz-group">About your child</span><label for="sv-child-age" class="qz-q" tabindex="-1">How old is your child?</label><input id="sv-child-age" name="child_age" type="number" inputmode="numeric" min="1" max="25"></div>
-  ${items}
-  <div class="qz-step" data-q="contact">
-    <span class="qz-group">Staying in touch (optional)</span>
-    <p class="qz-q" tabindex="-1">Would you like to hear from us?</p>
-    <div class="field check talk-instead"><input type="checkbox" id="sv-talk" name="prefer_to_talk" value="Yes"><label for="sv-talk"><b>I'd rather talk than write.</b> Leave your email or phone number below and we'll arrange a call, or you can send us a voice note instead.</label></div>
-    ${field("sv-phone","Phone number, if you'd prefer a call or voice note",`<input id="sv-phone" name="phone" type="tel" autocomplete="tel">`)}
-    ${field("sv-email","Email address, if you're happy for us to follow up",`<input id="sv-email" name="email" type="email" autocomplete="email">`)}
-    <div class="field check"><input type="checkbox" id="sv-waitlist" name="join_waiting_list" value="Yes"><label for="sv-waitlist">Add me to the waiting list for sessions too</label></div>
-  </div>
-  <div class="qz-step">
-    <span class="qz-group">Last step</span>
-    <p class="qz-q" tabindex="-1">Check your answers</p>
-    <p class="hint">Tap Edit to change anything before you send.</p>
-    <dl class="qz-review"></dl>
-    <div class="field check"><input type="checkbox" id="sv-consent" name="consent" required><label for="sv-consent">I agree to Maverick Minds using my answers to design its sessions and community. Answers may be quoted anonymously. See our <a href="#privacy">privacy notice</a>.</label></div>
-    <div class="form-foot">
-      <button type="submit" class="btn solid">Send my answers</button>
-      <p class="form-msg" role="status" aria-live="polite"></p>
-    </div>
-  </div>
-  <div class="qz-nav">
-    <button type="button" class="btn qz-back">← Back</button>
-    <button type="button" class="btn solid qz-next"><span class="qz-next-t">Next</span> <span aria-hidden="true">→</span></button>
-  </div>
-</form>`;
-}
-function applyWho(form){
-  const r = form.querySelector('[name="respondent"]:checked');
-  const who = r ? (r.id==="sv-role-teacher" ? "teacher" : "parent") : "";
-  form.dataset.who = who;
-  form.querySelectorAll('[data-only] textarea, [data-only] input').forEach(t=>t.disabled = who!=="parent");
-  form.querySelector('[name="form_type"]').value = who==="teacher" ? "Questionnaire – school staff" : "Questionnaire – parent";
-  form.querySelector('[name="_subject"]').value = who==="teacher" ? "New questionnaire response (school staff) – Maverick Minds" : "New questionnaire response (parent) – Maverick Minds";
 }
 function applyForm(){
   return `<form class="form wide" id="apply" data-form="apply" action="${FORMS.apply}" method="POST" novalidate>
@@ -1790,19 +1636,8 @@ home(){
     </ol>
     <p class="loop-back" aria-hidden="true"><span>↻</span> Next week builds on it</p>
   </div>
-  <a class="why-more" href="#sessions">See a typical session →</a>
-</section>
-<section class="stack sec-sessions" aria-labelledby="learn-h">
-  <span class="eyebrow">What they learn</span>
-  <h2 id="learn-h">Four strands. Each one builds skills for work.</h2>
-  <p class="lede">One skill every three weeks, built on the Skills Builder Universal Framework that schools already use.</p>
-  <div class="grid four">
-    <div class="card"><h3>Know yourself</h3><span class="chips"><span>Adapting</span></span><p>After it, they can stay calm under pressure and bounce back.</p><p><small>Feelings and calm · Understanding my brain · Bouncing back</small></p></div>
-    <div class="card"><h3>Work with people</h3><span class="chips"><span>Listening</span><span>Speaking</span><span>Teamwork</span><span>Leadership</span></span><p>After it, they can speak up, listen and lead a team.</p><p><small>Talking and listening · Working as a team · Leading and persuading</small></p></div>
-    <div class="card"><h3>Get things done</h3><span class="chips"><span>Planning</span></span><p>After it, they can plan, start and finish things on their own.</p><p><small>Planning my time · Making a start · Keeping my word</small></p></div>
-    <div class="card"><h3>Ready for the world</h3><span class="chips"><span>Problem solving</span><span>Creativity</span></span><p>After it, they can think a problem through, use AI well and handle money.</p><p><small>Thinking it through · Living with tech and AI · Money and how businesses work</small></p></div>
-  </div>
-  <a class="why-more" href="#sessions">See all 12 skills →</a>
+  <p>Twelve skills in four strands. Each skill runs for three weeks.</p>
+  <a class="why-more" href="#sessions">See all 12 skills and a typical session →</a>
 </section>
 <section class="stack sec-trust" aria-labelledby="real-h">
   <span class="eyebrow">Every term</span>
@@ -1945,7 +1780,7 @@ library(){
 famous(){
   const col = (list)=>list.map(p=>`<div class="flip">
       <button type="button" class="flip-inner" aria-expanded="false">
-        <span class="flip-face flip-front"><span class="flip-name">${p.name}</span><span class="eyebrow">${p.role}</span><span class="flip-hint">Tap to read more</span></span>
+        <span class="flip-face flip-front"><span class="flip-name">${p.name}</span><span class="eyebrow">${p.role}</span><span class="flip-hint">Read more</span></span>
         <span class="flip-face flip-back"><span class="flip-name">${p.name}</span><span>${p.line}</span></span>
       </button>
       <a class="flip-src" href="${p.src}" target="_blank" rel="noopener">Source: ${p.via}</a>
@@ -2224,30 +2059,38 @@ faq(){
   <h1>Questions parents ask us</h1>
   <p class="lede">If your question isn't here, <a href="#contact">send us a message</a> and Elysse or Marcel will get back to you.</p>
 </section>
-<section class="faq">
+<section>
+<div class="faq-group"><h2>Joining</h2><div class="faq">
   ${q("Does my child need a diagnosis?", `<p>No. Our youth club is for every child, including children with ADHD, autism, or both (AuDHD), whether they're diagnosed, waiting for an assessment, or have never been assessed at all. Nobody has to prove anything to join.</p>`)}
   ${q("Which school years is it for?", `<p>Years 7 to 11. We group young people by key stage, Key Stage 3 (Years 7 to 9) and Key Stage 4 (Years 10 and 11), so each group works on what matters at their age.</p>`)}
+  ${q("Is it only for neurodivergent kids?", `<p>No. Maverick Minds is for every young person in Years 7 to 11 (Key Stage 3 and 4). We design every session around how kids who have ADHD or ASD learn best: short bursts, movement, hands-on activities and a calm room. That's how most children learn best, so every child gets more out of it.</p>`)}
+  ${q("Can they bring a friend?", `<p>Yes, if their friend is in Years 7 to 11. Their friend's parent needs to reserve a place too, and you can tell us you'd like them to come together.</p>`)}
+  ${q("Can I stay for the first session?", `<p>Yes. Many children feel better knowing you're close by the first time. You can wait nearby in the venue, and we'll come and get you if your child needs you.</p>`)}
+  ${q("Do you run holiday clubs?", `<p>Half-term holiday days are coming. Members will hear about dates first.</p>`)}
+</div></div>
+<div class="faq-group"><h2>In a session</h2><div class="faq">
   ${q("What will my child actually learn?", `<p>Twelve skills to help them succeed, in four strands. Know yourself: feelings and calm, understanding my brain, bouncing back. Work with people: talking and listening, working as a team, leading and persuading. Get things done: planning my time, making a start, keeping my word. Ready for the world: thinking it through, living with tech and AI, money and how businesses work. Each skill runs for three weeks, in the same order for every group. See <a href="#sessions">how sessions work</a>.</p>`)}
   ${q("Will my child meet real employers?", `<p>Yes, once a term, at careers day. Guest speakers come into the session for both Key Stage 3 and Key Stage 4. Our team stays with the group throughout, guests are never alone with a young person and nobody swaps contact details.</p>`)}
   ${q("Will my child be on screens?", `<p>A little, and on purpose. Each Level Up lesson includes one short video that we've checked first, shown without ads, and My card is filled in on their phone. Lessons are otherwise hands-on, including "Living with tech and AI", which teaches children to use AI well, spot fake content and stay safe online. Team games are screen-free.</p>`)}
-  ${q("Is it only for neurodivergent kids?", `<p>No. Maverick Minds is for every young person in Years 7 to 11 (Key Stage 3 and 4). We design every session around how kids who have ADHD or ASD learn best: short bursts, movement, hands-on activities and a calm room. That's how most children learn best, so every child gets more out of it.</p>`)}
+  ${q("What about lunch?", `<p>Please pack your child a lunch, with no nuts. There's a 20-minute lunch break, and our team eats with the children. Tell us about any allergies on your get-to-know-you call.</p>`)}
+  ${q("What is The Social?", `<p>The last hour of every session. It's open time: your child can hang out, play board and card games, build something or try whatever they like, and our adults are in the room the whole time.</p>`)}
+  ${q("What will I hear about the session?", `<p>After every session you get an update on what the Level Up lesson covered and how your child got on. Choose whether you'd like it in person at pickup or written down. If your child is there, we talk with them, not about them.</p>`)}
+  ${q("Is there anything for parents?", `<p>Yes. An update after every session, a monthly check-in, termly parent workshops on things like meltdowns and EHC plans, and our free <a href="#library">guides</a>. Pickup is also a chance to meet other parents.</p>`)}
+</div></div>
+<div class="faq-group"><h2>Support</h2><div class="faq">
   ${q("What if my child needs one-to-one support?", `<p>We'll plan it with you on your get-to-know-you call. One-to-one support for part of a session is included at no extra cost. If your child needs one-to-one support for the whole session, every week, we'll talk honestly with you about whether we're the right fit.</p>`)}
+  ${q("What if my child has a meltdown or wants to leave?", `<p>That's okay, and they won't be in trouble. There's a quiet space they can use at any time without asking. A member of staff will stay nearby, keep things calm and use what you've told us helps your child.</p><p>If your child wants to go home, or we think they need you, we'll call you straight away. We'll talk it through with you at pickup.</p>`)}
+  ${q("What if they don't enjoy it?", `<p>Tell us. We'll talk after the first session about what your child found hard and change what we can, such as where they sit, which activities they join or how they arrive. Some children need two or three sessions to settle, and some prefer to come for part of a session at first, which is fine. There's no commitment to keep coming, and you can cancel your membership at any time.</p>`)}
+  ${q("What do the staff know about ADHD and autism?", `<p>Our sessions are run by staff trained in ADHD, autism and SEN. Every member of staff completes our training on ADHD, autism and sensory needs before their first session, as well as safeguarding training. See <a href="#safeguarding">safeguarding</a>.</p>`)}
+  ${q("Is this therapy, or instead of school?", `<p>No. We're not therapy or a medical service, and we don't replace school, SEN support, an EHC plan or CAMHS. We work alongside them. We'll never share anything about your child without your consent, unless we have a safeguarding concern.</p>`)}
+</div></div>
+<div class="faq-group"><h2>Money and booking</h2><div class="faq">
+  ${q("What's the difference between the group and the small group?", `<p>Both have the same three-hour session, skills and Social hour. The group has up to 40 children with one adult for every 8, for £25 a session. The small group has up to 20 children with one adult for every 5, for £30 a session, for children who'd like more support. We'll help you choose on your get-to-know-you call.</p>`)}
   ${q("How does the £50 deposit work?", `<p>It holds your child's founding place. We give it back after their first month. If we don't launch, or your child doesn't start with us, you get it back in full. If you change your mind, tell us before their first session and we'll refund it.</p>`)}
   ${q("Can I cancel my membership?", `<p>Yes, any time. There's no minimum term.</p>`)}
   ${q("What if my child misses a session?", `<p>Members can book a make-up session in another slot, so you don't lose out.</p>`)}
-  ${q("What's the difference between the group and the small group?", `<p>Both have the same three-hour session, skills and Social hour. The group has up to 40 children with one adult for every 8, for £25 a session. The small group has up to 20 children with one adult for every 5, for £30 a session, for children who'd like more support. We'll help you choose on your get-to-know-you call.</p>`)}
-  ${q("What about lunch?", `<p>Please pack your child a lunch, with no nuts. There's a 20-minute lunch break, and our team eats with the children. Tell us about any allergies on your get-to-know-you call.</p>`)}
-  ${q("What is The Social?", `<p>The last hour of every session. It's open time: your child can hang out, play board and card games, build something or try whatever they like, and our adults are in the room the whole time.</p>`)}
-  ${q("Is this therapy, or instead of school?", `<p>No. We're not therapy or a medical service, and we don't replace school, SEN support, an EHC plan or CAMHS. We work alongside them. We'll never share anything about your child without your consent, unless we have a safeguarding concern.</p>`)}
-  ${q("Is there anything for parents?", `<p>Yes. An update after every session, a monthly check-in, termly parent workshops on things like meltdowns and EHC plans, and our free <a href="#library">guides</a>. Pickup is also a chance to meet other parents.</p>`)}
-  ${q("Do you run holiday clubs?", `<p>Half-term holiday days are coming. Members will hear about dates first.</p>`)}
-  ${q("Can I stay for the first session?", `<p>Yes. Many children feel better knowing you're close by the first time. You can wait nearby in the venue, and we'll come and get you if your child needs you.</p>`)}
-  ${q("What if my child has a meltdown or wants to leave?", `<p>That's okay, and they won't be in trouble. There's a quiet space they can use at any time without asking. A member of staff will stay nearby, keep things calm and use what you've told us helps your child.</p><p>If your child wants to go home, or we think they need you, we'll call you straight away. We'll talk it through with you at pickup.</p>`)}
   ${q("How do refunds and cancellations work?", `<p>See our <a href="#fees">booking terms</a>. In short: if we cancel, you get a full refund, and if you cancel with enough notice, you get a refund or credit.</p>`)}
-  ${q("What if they don't enjoy it?", `<p>Tell us. We'll talk after the first session about what your child found hard and change what we can, such as where they sit, which activities they join or how they arrive. Some children need two or three sessions to settle, and some prefer to come for part of a session at first, which is fine. There's no commitment to keep coming, and you can cancel your membership at any time.</p>`)}
-  ${q("Can they bring a friend?", `<p>Yes, if their friend is in Years 7 to 11. Their friend's parent needs to reserve a place too, and you can tell us you'd like them to come together.</p>`)}
-  ${q("What do the staff know about ADHD and autism?", `<p>Our sessions are run by staff trained in ADHD, autism and SEN. Every member of staff completes our training on ADHD, autism and sensory needs before their first session, as well as safeguarding training. See <a href="#safeguarding">safeguarding</a>.</p>`)}
-  ${q("What will I hear about the session?", `<p>After every session you get an update on what the Level Up lesson covered and how your child got on. Choose whether you'd like it in person at pickup or written down. If your child is there, we talk with them, not about them.</p>`)}
+</div></div>
 </section>`;
 },
 privacy(){
@@ -2255,16 +2098,17 @@ privacy(){
 <article class="doc"><div class="stack">
   <span class="eyebrow">Privacy notice</span>
   <h1>How we use your information</h1>
-  <p class="updated">Last updated: 1 November 2026</p>
+  <p class="updated">Last updated: 15 December 2026</p>
 
   <h2>Who we are</h2>
   <p>Maverick Minds is a trading name of Afterglow LTD (Company No. 16506837). We decide how your information is used, which makes us the data controller. Contact us at <span class="sel">info@maverickminds.co.uk</span>.</p>
 
   <h2>What we collect</h2>
   <ul>
-    <li><b>Founding place reservations:</b> your name, email, phone number if you give it, how you'd like to be contacted, your child's first name if you give it, their school year, your postcode area, the session time and group size you'd prefer, how you heard about us and, only if you choose to tell us, whether your child has ADHD or ASD. That answer is health information, so we only keep it if you tick the box giving your explicit consent, and you can ask us to delete it at any time.</li>
+    <li><b>Founding place reservations:</b> your name, email, your child's school year and your postcode area. If you reserved before 15 December 2026, the form also asked for your phone number, how you'd like to be contacted, your child's first name, the session time and group size you'd prefer, how you heard about us and, only if you chose to tell us, whether your child has ADHD or ASD. That answer is health information, so we only kept it if you ticked the box giving your explicit consent, and you can ask us to delete it at any time.</li>
     <li><b>Waiting list:</b> your name, email, phone number if you give it, how you'd like to be contacted, your child's age, your area and how you heard about us.</li>
-    <li><b>Questionnaire:</b> whether you're a parent or work in a school, your answers, and your email if you choose to give it. Answers can describe a child's needs, so we ask you not to include names. We use answers to design our sessions and may quote them anonymously. While you fill it in, your answers are saved only on your own device so you can come back later. They're deleted from your device when you send them, or when you press "Clear saved answers".</li>
+    <li><b>Questionnaire (now closed):</b> if you answered our questionnaire before December 2026, we hold whether you're a parent or work in a school, your answers, and your email if you chose to give it. We use answers to design our sessions and may quote them anonymously.</li>
+    <li><b>Calls with schools:</b> when you book a call, your name, email, school name and role, and the time you chose.</li>
     <li><b>Team applications:</b> your name, contact details, the role you're interested in, your experience, DBS status and availability.</li>
     <li><b>Before your child's first session:</b> information about your child from the questionnaire and the get-to-know-you call, such as their interests, sensory profile, what helps them, any diagnosis you choose to share, medication and who can collect them. We only ask for this when you're booking a place. We add notes from monthly check-ins to their profile.</li>
   </ul>
@@ -2277,7 +2121,7 @@ privacy(){
   </ul>
 
   <h2>Who can see it</h2>
-  <p>Only Elysse Lawrence and Marcel Headlam, plus session staff who need your child's profile to look after them. Our form provider, Formspree, stores form submissions on our behalf. When you pay a deposit or membership, our payment provider processes your card details, and we never see your full card number. We never sell your information. We only share it with others where the law requires, for example a safeguarding referral.</p>
+  <p>Only Elysse Lawrence and Marcel Headlam, plus session staff who need your child's profile to look after them. Our form provider, Formspree, stores form submissions on our behalf. Calls with schools are booked through Google Calendar and held on Google Meet, so Google stores those booking details on our behalf. When you pay a deposit or membership, our payment provider processes your card details, and we never see your full card number. We never sell your information. We only share it with others where the law requires, for example a safeguarding referral.</p>
 
   <h2>How long we keep it</h2>
   <ul>
@@ -2624,14 +2468,13 @@ accessibility(){
   <span class="eyebrow">Accessibility</span>
   <h1>Accessibility statement</h1>
   <p class="lede">Many of the families we work with are neurodivergent, so we want this website and our sessions to be easy to use for everyone.</p>
-  <p class="updated">Last updated: 26 October 2026</p>
+  <p class="updated">Last updated: 15 December 2026</p>
 
   <h2>This website</h2>
   <ul>
     <li>Open the menu and use <b>Text size</b> to make text larger and more widely spaced.</li>
     <li>Turn on <b>Calm mode</b> in the menu for softer colours, no decorative shapes and no movement.</li>
     <li>Every guide starts with an <b>In short</b> summary, and has a <b>Listen to this guide</b> button that reads it aloud using your browser's built-in voice.</li>
-    <li>Our questionnaire saves your answers on your device as you go, so you can stop and come back.</li>
     <li>Keyboard users can press Tab once to reveal a <b>Skip to main content</b> link.</li>
     <li>We use Atkinson Hyperlegible, a typeface designed to be easy to read for people with low vision.</li>
     <li>The site follows your device's light or dark setting.</li>
@@ -2690,6 +2533,11 @@ function renderResults(){
   if(more){ more.hidden=!cut; more.textContent=`Show all ${list.length} guides`; more.onclick=()=>{state.all=true;renderResults();}; }
 }
 
+const HOME_TITLE = document.title;
+const TITLES = {sessions:"Sessions", "adhd-autism":"ADHD and autism", fees:"Fees and booking terms", story:"About us", library:"Guides for parents", famous:"Famous minds", team:"Join the team", safeguarding:"Safeguarding", faq:"Questions parents ask", privacy:"Privacy notice", contact:"Contact us", complaints:"Complaints", book:"Book a 20-minute call", schools:"For schools", reserve:"Reserve a founding place", accessibility:"Accessibility"};
+/* Where next? Each tile: page, section colour, title, line. The page you are on is left out. */
+const WHERE_FAMILIES = [["sessions","sessions","Sessions","How sessions work and founding places"],["library","learn","Guides","Free, sourced guides for parents"],["adhd-autism","learn","ADHD and autism","How the club works for your child"],["safeguarding","trust","Safeguarding","How we keep your child safe"],["fees","sessions","Fees","Two ways to join, and what's included"],["faq","sessions","FAQ","Questions parents ask us"]];
+const WHERE_SCHOOLS = [["schools","team","For schools","The club on your enrichment timetable"],["book","team","Book a call","A 20-minute video call"],["safeguarding","trust","Safeguarding","How we keep young people safe"],["story","team","About us","Who runs Maverick Minds"],["sessions","sessions","Sessions","What young people learn and do"]];
 function route(){
   const h = (location.hash||"#home").slice(1);
   let page = h, html;
@@ -2698,13 +2546,19 @@ function route(){
   else if(h==="join"){ page="reserve"; html = PAGES.reserve(); }
   else { if(!PAGES[h] || h==="guide") page="home"; html = PAGES[page](); }
   $("#app").innerHTML = html;
-  const sv = $("#survey"); if(sv){ applyWho(sv); surveyLoad(sv); qzInit(sv); }
   if(synth) synth.cancel();
   setupListen();
   setupMotion();
   heroFilm();
-  const SEC = {"adhd-autism":"learn",reserve:"sessions",contact:"trust",fees:"sessions",schools:"team",book:"team",complaints:"trust",story:"sessions",survey:"team",home:"sessions",sessions:"sessions",faq:"sessions",library:"learn",famous:"learn",team:"team",safeguarding:"trust",privacy:"trust",accessibility:"trust"};
+  const SEC = {"adhd-autism":"learn",reserve:"sessions",contact:"trust",fees:"sessions",schools:"team",book:"team",complaints:"trust",story:"sessions",home:"sessions",sessions:"sessions",faq:"sessions",library:"learn",famous:"learn",team:"team",safeguarding:"trust",privacy:"trust",accessibility:"trust"};
   $("#app").dataset.sec = SEC[page] || "sessions";
+  const forSchools = page==="schools" || page==="book";
+  const h1 = $("#app h1");
+  document.title = page==="home" ? HOME_TITLE : `${h.startsWith("g-") && h1 ? h1.textContent.trim() : (TITLES[page] || "Maverick Minds")} | Maverick Minds`;
+  const cta = $("#bar-cta");
+  if(cta){ cta.textContent = forSchools ? "Book a 20-minute call" : "Reserve a founding place"; cta.setAttribute("href", forSchools ? "#book" : "#join"); }
+  $("#where-row").innerHTML = (forSchools ? WHERE_SCHOOLS : WHERE_FAMILIES).filter(t=>t[0]!==page || h.startsWith("g-")).slice(0,4)
+    .map(t=>`<a class="where-tile sec-${t[1]}" href="#${t[0]}"><span class="where-k">${t[2]}</span><span>${t[3]}</span></a>`).join("");
   document.querySelectorAll("[data-form] [id]").forEach(el=>{
     if(!(el.id in DRAFT)) return;
     if(el.type==="checkbox" || el.type==="radio") el.checked = DRAFT[el.id]; else el.value = DRAFT[el.id];
@@ -2729,7 +2583,6 @@ const DRAFT = {};
   if(!(el.closest && el.closest("[data-form]") && el.id)) return;
   if(el.type==="radio"){ el.form.querySelectorAll(`[name="${el.name}"]`).forEach(r=>DRAFT[r.id]=r.checked); }
   else DRAFT[el.id] = el.type==="checkbox" ? el.checked : el.value;
-  if(el.name==="respondent") applyWho(el.form);
 }));
 
 document.addEventListener("submit", async e=>{
@@ -2748,16 +2601,10 @@ document.addEventListener("submit", async e=>{
     const lbl = form.querySelector(`label[for="${bad.id}"]`);
     msg.textContent =
       bad.type==="number" && bad.value.trim() ? "Please enter your child's age as a number, for example 12." :
-      bad.type==="radio" ? "Please choose whether you're a parent or work in a school." :
-      bad.type==="checkbox" ? (form.dataset.form==="survey" ? "Please tick the box to agree to how we use your answers." : "Please tick the box to agree to us storing your details.") :
+      bad.type==="checkbox" ? "Please tick the box to agree to us storing your details." :
       bad.type==="email" && bad.value.trim() ? "Please check the email address. It doesn't look quite right." :
       `Please fill in “${lbl?lbl.textContent:"this field"}”.`;
-    const st=bad.closest(".qz-step"); if(st && typeof qzGoTo==="function") qzGoTo(form, st); msg.classList.add("err"); bad.focus(); return;
-  }
-  const nd = form.querySelector("#rs-nd"), ndOk = form.querySelector("#rs-nd-consent");
-  if(nd && ndOk && ["ADHD","Has ASD","Has ADHD and ASD"].includes(nd.value) && !ndOk.checked){
-    msg.textContent = "To share whether your child has ADHD or ASD, please tick the box agreeing to us storing it. Or choose “Prefer not to say”.";
-    msg.classList.add("err"); ndOk.focus(); return;
+    msg.classList.add("err"); bad.focus(); return;
   }
   const url = FORMS[form.dataset.form];
   if(!url){ msg.textContent = "Preview only: this form isn't connected yet. Nothing was sent."; msg.classList.add("err"); return; }
@@ -2778,10 +2625,8 @@ document.addEventListener("submit", async e=>{
       waitlist:"Thank you, you're on the list. Elysse or Marcel will be in touch soon.",
       reserve:"Thank you, your place is reserved. Elysse or Marcel will be in touch within 3 working days with a secure link to pay your £50 deposit.",
       apply:"Thank you, we've got your application. Elysse or Marcel will be in touch soon.",
-      survey:"Thank you. Your answers will help shape Maverick Minds.",
       contact:"Thank you, we've got your message. One of our team will reply within 5 working days."
     }[form.dataset.form]);
-    if(form.dataset.form==="survey"){ try{ localStorage.removeItem(SV_KEY); }catch(_){} applyWho(form); }
     msg.classList.add("ok");
   }catch(_){
     msg.textContent = "That didn't send. Check your connection and try again.";
@@ -2941,95 +2786,6 @@ function setupListen(){
   });
   stop.addEventListener("click", stopListen);
 }
-
-/* Questionnaire: save progress on this device */
-const SV_KEY = "mm-survey";
-function surveyLoad(form){
-  let saved = null; try{ saved = JSON.parse(localStorage.getItem(SV_KEY)||"null"); }catch(_){}
-  if(!saved) return;
-  Object.entries(saved).forEach(([id,val])=>{
-    const el = form.querySelector("#"+CSS.escape(id)); if(!el) return;
-    if(el.type==="checkbox"||el.type==="radio") el.checked = !!val; else el.value = val;
-  });
-  applyWho(form);
-}
-function surveySave(form){
-  const data = {};
-  form.querySelectorAll("textarea[id], input[id]:not([type=hidden])").forEach(el=>{
-    if(el.name==="_gotcha" || el.id==="sv-consent") return;
-    if(el.type==="checkbox"||el.type==="radio"){ if(el.checked) data[el.id]=true; } else if(el.value.trim()) data[el.id]=el.value;
-  });
-  try{ Object.keys(data).length ? localStorage.setItem(SV_KEY, JSON.stringify(data)) : localStorage.removeItem(SV_KEY); }catch(_){}
-}
-function surveyClear(form){
-  try{ localStorage.removeItem(SV_KEY); }catch(_){}
-  form.reset(); form.querySelectorAll("[id]").forEach(el=>delete DRAFT[el.id]); applyWho(form); try{ localStorage.removeItem("mm-survey-step"); }catch(_){} qzShow(form,0,false);
-}
-document.addEventListener("input", e=>{ const f=e.target.closest && e.target.closest("#survey"); if(f) surveySave(f); });
-document.addEventListener("change", e=>{ const f=e.target.closest && e.target.closest("#survey"); if(f) surveySave(f); });
-document.addEventListener("click", e=>{ if(e.target.id==="sv-clear"){ const f=$("#survey"); if(f){ surveyClear(f); const m=f.querySelector(".form-msg"); m.className="form-msg ok"; m.textContent="Saved answers cleared."; } } });
-
-
-/* Questionnaire: one question per screen */
-const QZ_KEY="mm-survey-step";
-function qzSteps(form){ return [...form.querySelectorAll(".qz-step")].filter(s=>!(s.dataset.only==="parent" && form.dataset.who==="teacher")); }
-function qzShow(form,i,focus){
-  const steps=qzSteps(form); i=Math.max(0,Math.min(i,steps.length-1));
-  form.querySelectorAll(".qz-step").forEach(s=>s.classList.remove("on"));
-  const cur=steps[i]; cur.classList.add("on"); form.dataset.step=i;
-  const pct=Math.round(i/(steps.length-1)*100);
-  form.querySelector(".qz-fill").style.width=pct+"%";
-  form.querySelector(".qz-bar").setAttribute("aria-valuenow",pct);
-  form.querySelector(".qz-count").textContent=`${i+1} of ${steps.length}`;
-  const back=form.querySelector(".qz-back"), next=form.querySelector(".qz-next");
-  back.style.visibility = i===0 ? "hidden" : ""; next.style.visibility = i===steps.length-1 ? "hidden" : "";
-  const chose=!!form.querySelector('[name="respondent"]:checked');
-  next.disabled = i===0 && !chose;
-  qzSync(form);
-  const box=cur.querySelector("textarea, input[type=number]");
-  const empty = !!box && !box.value.trim() && !cur.querySelector("[data-chip]:checked");
-  if(i===steps.length-1) qzReview(form);
-  form.querySelector(".qz-next-t").textContent = (i>0 && empty) ? "Skip" : "Next";
-  try{ localStorage.setItem(QZ_KEY,String(i)); }catch(_){}
-  if(focus){ const h=cur.querySelector(".qz-q"); if(h) h.focus({preventScroll:true}); form.scrollIntoView({block:"start",behavior:"auto"}); }
-}
-function qzSync(form){
-  form.querySelectorAll('input[type=hidden][id$="-sel"]').forEach(h=>{
-    const name=h.name.replace(/_selected$/,"");
-    h.value=[...form.querySelectorAll(`[data-chip="${name}"]:checked`)].map(c=>c.value).join(", ");
-  });
-}
-function qzText(el,who){ if(!el) return ""; const sp=el.querySelector(`[data-who="${who}"]`); return (sp||el).textContent.trim(); }
-function qzReview(form){
-  const who=form.dataset.who||"parent", steps=qzSteps(form), box=form.querySelector(".qz-review");
-  const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  box.innerHTML=steps.map((st,i)=>{
-    const k=st.dataset.q; if(!k) return "";
-    let q, a;
-    if(k==="contact"){ q="Staying in touch"; a=[form.querySelector("#sv-talk").checked?"I'd rather talk":"", form.querySelector("#sv-phone").value, form.querySelector("#sv-email").value, form.querySelector("#sv-waitlist").checked?"Add me to the waiting list":""].filter(Boolean).join("\n"); }
-    else { q=qzText(st.querySelector(".qz-q"),who); const sel=st.querySelector('input[type=hidden][id$="-sel"]'); const t=st.querySelector("textarea, input[type=number]"); a=[sel&&sel.value, t&&t.value.trim()].filter(Boolean).join("\n"); }
-    return `<div><dt>${esc(q)}</dt><dd class="${a?"":"qz-skipped"}">${a?esc(a):"Skipped"}</dd><button type="button" class="linkish" data-qz-goto="${i}">Edit</button></div>`;
-  }).join("");
-}
-function qzGoTo(form,step){ const i=qzSteps(form).indexOf(step); if(i>=0) qzShow(form,i,false); }
-function qzInit(form){
-  let i=0; try{ i=parseInt(localStorage.getItem(QZ_KEY)||"0",10)||0; }catch(_){}
-  if(!form.querySelector('[name="respondent"]:checked')) i=0;
-  qzShow(form,i,false);
-}
-document.addEventListener("click",e=>{
-  const f=e.target.closest && e.target.closest("#survey"); if(!f) return;
-  const g=e.target.closest("[data-qz-goto]");
-  if(g){ qzShow(f,+g.dataset.qzGoto,true); return; }
-  if(e.target.closest(".qz-next")) qzShow(f,(+f.dataset.step||0)+1,true);
-  else if(e.target.closest(".qz-back")) qzShow(f,(+f.dataset.step||0)-1,true);
-});
-document.addEventListener("input",e=>{ const f=e.target.closest && e.target.closest("#survey"); if(f) qzShow(f,+f.dataset.step||0,false); });
-document.addEventListener("change",e=>{ const f=e.target.closest && e.target.closest("#survey"); if(f && e.target.name==="respondent") qzShow(f,0,false); });
-document.addEventListener("keydown",e=>{
-  const f=e.target.closest && e.target.closest("#survey"); if(!f || e.key!=="Enter") return;
-  if(e.target.matches('input[type=number], input[type=tel], input[type=email]')){ e.preventDefault(); qzShow(f,(+f.dataset.step||0)+1,true); }
-});
 
 /* Burger menu */
 const burger = $("#burger"), menu = $("#menu");
