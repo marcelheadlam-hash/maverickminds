@@ -101,6 +101,9 @@ header.site{background:var(--surface);border-bottom:3px solid var(--accent);posi
 .menu-inner{display:grid;grid-template-columns:1fr auto;gap:24px;padding-block:20px 24px;align-items:start}
 nav.main{display:flex;flex-direction:column;gap:4px;align-items:stretch;max-width:26rem}
 .nav-group{display:flex;flex-direction:column;gap:2px;min-width:0}
+.news-item{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+.news-item h2{margin-top:.25rem}
+.news-date{font-size:.85rem;font-weight:700;color:var(--muted);margin:0}
 .nav-h{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sec);padding:0 12px 4px;border-bottom:2px solid var(--sec);margin-bottom:4px}
 
 nav.main a{text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:700;font-size:1.1rem;padding:8px 12px;border-radius:12px}
@@ -592,6 +595,7 @@ nav.main a[aria-current="page"]::before{background:#fff}
         <a href="#fees" data-nav="fees" class="sec-sessions">Fees</a>
         <a href="#story" data-nav="story" class="sec-team">About us</a>
         <a href="#schools" data-nav="schools" class="sec-team">For schools</a>
+        <a href="#news" data-nav="news" class="sec-sessions">News and Updates</a>
         <a href="#contact" data-nav="contact" class="sec-trust">Contact</a>
       </nav>
       <div class="comfort" role="group" aria-label="Comfort settings">
@@ -2463,6 +2467,20 @@ story(){
   </ol>
 </div></article>`;
 },
+news(){
+  return `
+<article class="doc"><div class="stack">
+  <span class="eyebrow">News and updates</span>
+  <h1>What's new at Maverick Minds.</h1>
+  <p class="lede">We're getting ready to open in September 2027. Here's what we've been working on, newest first.</p>
+  ${NEWS.map(n=>`
+  <section class="news-item" aria-labelledby="${n.id}">
+    <p class="news-date">${n.date}</p>
+    <h2 id="${n.id}">${n.title}</h2>
+    ${n.body}
+  </section>`).join("")}
+</div></article>`;
+},
 accessibility(){
   return `
 <article class="doc"><div class="stack">
@@ -2535,7 +2553,16 @@ function renderResults(){
 }
 
 const HOME_TITLE = document.title;
-const TITLES = {sessions:"Sessions", "adhd-autism":"ADHD and autism", fees:"Fees and booking terms", story:"About us", library:"Guides for parents", famous:"Famous minds", team:"Join the team", safeguarding:"Safeguarding", faq:"Questions parents ask", privacy:"Privacy notice", contact:"Contact us", complaints:"Complaints", book:"Book a 20-minute call", schools:"For schools", reserve:"Reserve a founding place", accessibility:"Accessibility"};
+/* News and updates: add new items at the TOP of this list. Each item: id (unique, no spaces), date, title, body (HTML). */
+const NEWS = [
+  {id:"news-first-aid", date:"December 2026", title:"Both founders are now qualified first aiders",
+   body:`<p>Elysse and Marcel have both completed a Level 3 Award in Emergency First Aid at Work. At least one first aider will be at every session. Read more about <a href="#safeguarding">how we keep young people safe</a>.</p>`},
+  {id:"news-assemblies", date:"December 2026", title:"Free assemblies for schools",
+   body:`<p>Before the club opens, we'll give a free 20-minute assembly to any year group this spring or summer term, starting with how to handle pressure. Find out more on our <a href="#schools">For schools</a> page.</p>`},
+  {id:"news-safeguarding", date:"2 December 2026", title:"Our updated safeguarding policy",
+   body:`<p>Our safeguarding policy was updated and approved on 2 December 2026. You can read a short summary, or download the full policy, on our <a href="#safeguarding">Safeguarding</a> page.</p>`}
+];
+const TITLES = {sessions:"Sessions", "adhd-autism":"ADHD and autism", fees:"Fees and booking terms", story:"About us", library:"Guides for parents", famous:"Famous minds", team:"Join the team", safeguarding:"Safeguarding", faq:"Questions parents ask", privacy:"Privacy notice", contact:"Contact us", complaints:"Complaints", book:"Book a 20-minute call", schools:"For schools", reserve:"Reserve a founding place", accessibility:"Accessibility", news:"News and updates"};
 /* Where next? Each tile: page, section colour, title, line. The page you are on is left out. */
 const WHERE_FAMILIES = [["sessions","sessions","Sessions","How sessions work and founding places"],["library","learn","Guides","Free, sourced guides for parents"],["adhd-autism","learn","ADHD and autism","How the club works for your child"],["safeguarding","trust","Safeguarding","How we keep your child safe"],["fees","sessions","Fees","Two ways to join, and what's included"],["faq","sessions","FAQ","Questions parents ask us"]];
 const WHERE_SCHOOLS = [["schools","team","For schools","The club on your enrichment timetable"],["book","team","Book a call","A 20-minute video call"],["safeguarding","trust","Safeguarding","How we keep young people safe"],["story","team","About us","Who runs Maverick Minds"],["sessions","sessions","Sessions","What young people learn and do"]];
@@ -2551,7 +2578,7 @@ function route(){
   setupListen();
   setupMotion();
   heroFilm();
-  const SEC = {"adhd-autism":"learn",reserve:"sessions",contact:"trust",fees:"sessions",schools:"team",book:"team",complaints:"trust",story:"sessions",home:"sessions",sessions:"sessions",faq:"sessions",library:"learn",famous:"learn",team:"team",safeguarding:"trust",privacy:"trust",accessibility:"trust"};
+  const SEC = {"adhd-autism":"learn",reserve:"sessions",contact:"trust",fees:"sessions",schools:"team",book:"team",complaints:"trust",story:"sessions",home:"sessions",sessions:"sessions",faq:"sessions",library:"learn",famous:"learn",team:"team",safeguarding:"trust",privacy:"trust",accessibility:"trust",news:"sessions"};
   $("#app").dataset.sec = SEC[page] || "sessions";
   const forSchools = page==="schools" || page==="book";
   const h1 = $("#app h1");
