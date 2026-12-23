@@ -557,6 +557,10 @@ nav.main a[aria-current="page"]::before{background:#fff}
   .part+.part{border-left:0;border-top:1px solid var(--line)}
   dl.facts{grid-template-columns:1fr} dl.facts dd{margin-bottom:6px}
 }
+/* header and homepage headline run the full width */
+header.site .wrap{max-width:none}
+@media (min-width:1400px){header.site .wrap{padding-inline:40px}}
+@media (min-width:1000px){.hero-solo h1:has(.h1-line){white-space:nowrap;font-size:min(calc((100vw - 152px)/21.7),52px)}.hero-solo .h1-line{display:inline}}
 </style>
 </head>
 <body>
