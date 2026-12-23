@@ -1618,11 +1618,11 @@ home(){
     <div class="btns"><a class="btn solid" href="#schools">Bring us to your school</a><a class="btn" href="#weekend">Weekend club</a></div>
   </div>
   <figure class="hero-film">
-    <video id="hero-film" muted loop playsinline preload="metadata" poster="img/hero-story-desktop.jpg?v=27" role="img" aria-label="A short film with a narrator. If AI takes all the jobs, what happens to me? If a teenager asked you that, what would you say? Most of us would struggle. We grew up with different rules. We were told to work hard, pass our exams, and we'd get a good job. When we were starting out, 38 people went for the same job. Now it's 140. The things that got us ahead may not be enough for them. So don't ask what will change. The truth is, nobody knows. Ask what won't. They'll always need the things AI can't do for them. To stay calm under pressure. To win people round. And to start again after a setback. They'll also need to know what AI can do, and how it can help them. Being human is the advantage. School gives them the foundation. Maverick Minds builds on it. One skill, every week. Some things they can learn from a textbook. These, they learn by doing. For schools: one hour a week, and we bring everything. Start with a free assembly. For families: the weekend club in London. And live online classes, wherever you are. Built for every brain, including ADHD and autism. Maverick Minds. Being human is the advantage.">
-      <source src="img/hero-story-mobile.mp4?v=27" type="video/mp4" media="(max-width: 640px)">
-      <source src="img/hero-story-desktop.mp4?v=27" type="video/mp4">
+    <video id="hero-film" muted loop playsinline preload="metadata" poster="img/hero-story-desktop.jpg?v=28" role="img" aria-label="A short film with a narrator. If AI takes all the jobs, what happens to me? If a teenager asked you that, what would you say? Most of us would struggle. We grew up with different rules. We were told to work hard, pass our exams, and we'd get a good job. When we were starting out, 38 people went for the same job. Now it's 140. The things that got us ahead may not be enough for them. So don't ask what will change. The truth is, nobody knows. Ask what won't. They'll always need the things AI can't do for them. To stay calm under pressure. To win people round. And to start again after a setback. They'll also need to know what AI can do, and how it can help them. Being human is the advantage. School gives them the foundation. Maverick Minds builds on it. One skill, every week. Some things they can learn from a textbook. These, they learn by doing. Because they're more than a job. We help them work out who they want to be, and start becoming it. For schools: one hour a week, and we bring everything. Start with a free assembly. For families: the weekend club in London. And live online classes, wherever you are. Built for every brain, including ADHD and autism. Maverick Minds. Being human is the advantage.">
+      <source src="img/hero-story-mobile.mp4?v=28" type="video/mp4" media="(max-width: 640px)">
+      <source src="img/hero-story-desktop.mp4?v=28" type="video/mp4">
     </video>
-    <img class="hero-film-still" id="hero-film-still" src="img/hero-story-desktop.jpg?v=27" alt="Maverick Minds. Being human is the advantage." hidden>
+    <img class="hero-film-still" id="hero-film-still" src="img/hero-story-desktop.jpg?v=28" alt="Maverick Minds. Being human is the advantage." hidden>
     <div class="hero-film-btns"><button type="button" class="hero-film-btn" id="hero-film-sound" aria-pressed="false">Sound on</button><button type="button" class="hero-film-btn" id="hero-film-btn" aria-pressed="false">Pause</button></div>
   </figure>
 </section>
@@ -1636,12 +1636,15 @@ home(){
 </section>
 <section class="stack sec-sessions" aria-labelledby="gets-h">
   <span class="eyebrow">The outcome</span>
-  <h2 id="gets-h">Confident, capable young people. Built one week at a time.</h2>
+  <h2 id="gets-h">We help them work out who they want to be, and start becoming it.</h2>
+  <p class="lede">They're more than a job. So we help each of them find a north star: the kind of person they want to be, who they want to help and the life they want.</p>
+  <p>It isn't a job title, because jobs change. They can change it too, and "I don't know yet" is a good place to start. Every week, they take one small step towards it.</p>
+  <p><b>Confident, capable young people. Built one week at a time.</b></p>
   <div class="plain-four">
     <div><h3>Confident</h3><p>Speaks up, shares an idea and wins people round.</p></div>
     <div><h3>Calm under pressure</h3><p>Copes when things go wrong, asks for help and starts again.</p></div>
     <div><h3>Belonging</h3><p>Friends, and adults who get them.</p></div>
-    <div><h3>Direction</h3><p>Tries new interests and sees where they could lead.</p></div>
+    <div><h3>Direction</h3><p>Has something to aim for, and tries new things to get there.</p></div>
   </div>
   <a class="why-more" href="#adhd-autism">If your teenager has ADHD or autism →</a>
 </section>
@@ -2669,7 +2672,7 @@ $("#skip").addEventListener("click", e=>{ e.preventDefault(); $("#app").focus();
 function heroFilm(){
   /* Calm mode: still image, no film. Reduced motion (device setting): film shows but waits for Play. */
   const v = document.getElementById("hero-film"); if(!v) return;
-  v.poster = matchMedia("(max-width: 640px)").matches ? "img/hero-story-mobile.jpg?v=27" : "img/hero-story-desktop.jpg?v=27";
+  v.poster = matchMedia("(max-width: 640px)").matches ? "img/hero-story-mobile.jpg?v=28" : "img/hero-story-desktop.jpg?v=28";
   const b = document.getElementById("hero-film-btn");
   const snd = document.getElementById("hero-film-sound");
   const img = document.getElementById("hero-film-still");
@@ -2708,7 +2711,7 @@ function heroFilm(){
     const swap = () => {
       if(!v.isConnected){ if(mq.removeEventListener) mq.removeEventListener("change", swap); return; }
       const t = v.currentTime;
-      v.poster = mq.matches ? "img/hero-story-mobile.jpg?v=27" : "img/hero-story-desktop.jpg?v=27";
+      v.poster = mq.matches ? "img/hero-story-mobile.jpg?v=28" : "img/hero-story-desktop.jpg?v=28";
       if(img) img.src = v.poster;
       v.load();
       v.addEventListener("loadedmetadata", () => {
