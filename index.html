@@ -1613,16 +1613,16 @@ home(){
       </svg></span>
     <span class="eyebrow">Weekly life skills · Years 7 to 11 · London · from September 2027</span>
     <h1><span class="h1-line">“If AI takes all the jobs,</span> <span class="h1-line">what happens to me?”</span></h1>
-    <p class="lede"><strong>If a teenager you care about asked you that, what would you say?</strong></p>
+    <p class="lede"><strong>If a teenager we care about asked us that, what would we say?</strong></p>
     <p class="lede">Most of us would struggle. We grew up with different rules: work hard, pass your exams, get a good job. Now nobody knows what work will look like when they're 25.</p>
     <div class="btns"><a class="btn solid" href="#schools">Bring us to your school</a><a class="btn" href="#weekend">Weekend club</a></div>
   </div>
   <figure class="hero-film">
-    <video id="hero-film" muted loop playsinline preload="metadata" poster="img/hero-story-desktop.jpg?v=29" role="img" aria-label="A short film with a narrator. If AI takes all the jobs, what happens to me? One day, a teenager you care about might ask you that. Your child. Your student. Your niece or nephew. Picture a queue of 38 people. Twenty years ago, that's how many went for one graduate job. Guess how many it is now. It's 140. Now imagine all 140 ask the same AI to write the perfect CV. So who gets the job? We think it's the one who stays calm when a question throws them. Who listens. Who sends a message afterwards to say how much they want it. AI can help you get ready. But it can't walk into the room for you. Being human is the advantage. And you can practise it. So every week, that's what they do. One skill at a time. But they're not really asking about a job. They're asking who they're going to be. You can't answer that for them. But together, we can help them work it out, and start becoming it. For schools: one hour a week, and we bring everything. Start with a free assembly. For families: the weekend club in London. And online classes, wherever you are. Built for every brain, including ADHD and autism. Maverick Minds. Being human is the advantage.">
-      <source src="img/hero-story-mobile.mp4?v=29" type="video/mp4" media="(max-width: 640px)">
-      <source src="img/hero-story-desktop.mp4?v=29" type="video/mp4">
+    <video id="hero-film" muted loop playsinline preload="metadata" poster="img/hero-story-desktop.jpg?v=30" role="img" aria-label="A short film with a narrator. If AI takes all the jobs, what happens to me? One day, a teenager we care about might ask us that question. What would we say? Let's picture a queue of 38 people. Twenty years ago, that's how many people applied for one graduate job. Now let's guess how many people apply today. Around 140. Now imagine all 140 people ask the same AI to write the perfect CV. So who gets the job? We think the job goes to the person who stays calm when a question throws them. Who genuinely listens, and asks an insightful question. Who sends a message afterwards, to say how much they want the job, and how much they enjoyed their time there. AI can help us get ready for the interview. But AI can't walk into the interview room for us. Being human is the advantage. And human skills can be practised. That's why, every week, teenagers practise one human skill at a time. So when a teenager asks how AI will affect their future job, they're not just asking about the job. They're asking who they're going to be. We can't answer that question for them. But together, we can help them work out who they want to be, and start becoming that person. We can work with you in many ways. For schools: one hour a week, and we bring everything. Start with a free assembly. For families: the weekend club in London. And online classes, wherever you are. Built for every brain, including ADHD and autism. Maverick Minds. Being human is the advantage.">
+      <source src="img/hero-story-mobile.mp4?v=30" type="video/mp4" media="(max-width: 640px)">
+      <source src="img/hero-story-desktop.mp4?v=30" type="video/mp4">
     </video>
-    <img class="hero-film-still" id="hero-film-still" src="img/hero-story-desktop.jpg?v=29" alt="Maverick Minds. Being human is the advantage." hidden>
+    <img class="hero-film-still" id="hero-film-still" src="img/hero-story-desktop.jpg?v=30" alt="Maverick Minds. Being human is the advantage." hidden>
     <div class="hero-film-btns"><button type="button" class="hero-film-btn" id="hero-film-sound" aria-pressed="false">Sound on</button><button type="button" class="hero-film-btn" id="hero-film-btn" aria-pressed="false">Pause</button></div>
   </figure>
 </section>
@@ -1636,7 +1636,7 @@ home(){
 </section>
 <section class="stack sec-sessions" aria-labelledby="gets-h">
   <span class="eyebrow">The outcome</span>
-  <h2 id="gets-h">We help them work out who they want to be, and start becoming it.</h2>
+  <h2 id="gets-h">We help them work out who they want to be, and start becoming that person.</h2>
   <p class="lede">They're more than a job. So we help each of them find a north star: the kind of person they want to be, who they want to help and the life they want.</p>
   <p>It isn't a job title, because jobs change. They can change it too, and "I don't know yet" is a good place to start. Every week, they take one small step towards it.</p>
   <p><b>Confident, capable young people. Built one week at a time.</b></p>
@@ -2672,7 +2672,7 @@ $("#skip").addEventListener("click", e=>{ e.preventDefault(); $("#app").focus();
 function heroFilm(){
   /* Calm mode: still image, no film. Reduced motion (device setting): film shows but waits for Play. */
   const v = document.getElementById("hero-film"); if(!v) return;
-  v.poster = matchMedia("(max-width: 640px)").matches ? "img/hero-story-mobile.jpg?v=29" : "img/hero-story-desktop.jpg?v=29";
+  v.poster = matchMedia("(max-width: 640px)").matches ? "img/hero-story-mobile.jpg?v=30" : "img/hero-story-desktop.jpg?v=30";
   const b = document.getElementById("hero-film-btn");
   const snd = document.getElementById("hero-film-sound");
   const img = document.getElementById("hero-film-still");
@@ -2711,7 +2711,7 @@ function heroFilm(){
     const swap = () => {
       if(!v.isConnected){ if(mq.removeEventListener) mq.removeEventListener("change", swap); return; }
       const t = v.currentTime;
-      v.poster = mq.matches ? "img/hero-story-mobile.jpg?v=29" : "img/hero-story-desktop.jpg?v=29";
+      v.poster = mq.matches ? "img/hero-story-mobile.jpg?v=30" : "img/hero-story-desktop.jpg?v=30";
       if(img) img.src = v.poster;
       v.load();
       v.addEventListener("loadedmetadata", () => {
