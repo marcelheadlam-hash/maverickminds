@@ -561,6 +561,17 @@ nav.main a[aria-current="page"]::before{background:#fff}
 header.site .wrap{max-width:none}
 @media (min-width:1400px){header.site .wrap{padding-inline:40px}}
 @media (min-width:1000px){.hero-solo h1:has(.h1-line){white-space:nowrap;font-size:min(calc((100vw - 152px)/21.7),52px)}.hero-solo .h1-line{display:inline}}
+/* curriculum pages */
+.sk-list summary{font-weight:700}
+.sk-list p{margin:0 0 10px}
+.sk-weeks{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.sk-weeks li{display:flex;gap:12px;align-items:baseline;background:var(--sec-soft);border-radius:10px;padding:8px 12px;font-weight:700}
+.sk-weeks span{flex:none;font-size:.8rem;color:var(--sec);font-weight:700;min-width:3.6rem}
+.sk-tool{display:inline-block;background:var(--pop);color:var(--ink);border-radius:999px;padding:1px 12px;font-weight:700;margin-right:4px}
+.note-eg{background:var(--surface);border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--sec);padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:12px}
+html.calm .note-eg{box-shadow:none}
+.ask{background:var(--sec-soft);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.quads{align-items:start}
 </style>
 </head>
 <body>
@@ -591,6 +602,7 @@ header.site .wrap{max-width:none}
       <nav class="main" aria-label="Main">
         <a href="#schools" data-nav="schools" class="sec-team">For schools</a>
         <a href="#learn" data-nav="learn" class="sec-sessions">What they learn</a>
+        <a href="#built" data-nav="built" class="sec-sessions">How we built it</a>
         <a href="#adhd-autism" data-nav="adhd-autism" class="sec-learn">ADHD and autism</a>
         <a href="#weekend" data-nav="weekend" class="sec-sessions">Weekend club</a>
         <a href="#story" data-nav="story" class="sec-team">About us</a>
@@ -652,11 +664,31 @@ header.site .wrap{max-width:none}
 
 <script>
 /* Formspree endpoints: one form per purpose, so each has its own inbox and CSV export. */
+/* The curriculum: 12 skills, 3 named sessions each. Also used to build maverick-minds-curriculum.pdf */
+const SKILLS = [
+ ["Know yourself",["Adapting"],[
+  ["Feelings and calm","Handling pressure, whatever is causing it.",["Your body knows first","Slow it down","Calm when it counts"],"I can spot pressure early and slow myself down.","Name it","Put a word on the feeling before you do anything about it."],
+  ["Understanding my brain","Knowing how you work best, and asking for what you need.",["How I work best","Build my set-up","Ask for what I need"],"I can explain what helps me and ask for it.","My manual","One page on how I work, written by me."],
+  ["Bouncing back","Recovering from a setback and going again.",["What setbacks do to us","The next small step","Go again"],"I can take one step after something goes wrong.","Next small step","Forget the whole problem for a minute. What's the next thing?"]]],
+ ["Work with people",["Listening","Speaking","Teamwork","Leadership"],[
+  ["Talking and listening","Getting your point across, and hearing other people's.",["What did they hear?","Say it so it lands","Ask a better question"],"I can check I've understood before I reply.","Play it back","Say what you heard, then ask if you got it right."],
+  ["Working as a team","Doing your part and sorting out disagreements.",["What do I bring?","When we disagree","Build it together"],"I can see a disagreement from more than one side.","Three chairs","Sit in my seat, your seat and the seat of someone watching."],
+  ["Leading and persuading","Making a fair case and bringing people with you.",["Why people say yes","Make a fair case","Bring people with you"],"I can make my case and be fair to the other side.","Other side first","Explain their view so well that they'd agree with you."]]],
+ ["Get things done",["Planning"],[
+  ["Planning my time","Deciding what matters and meeting deadlines.",["Where my week goes","What matters first","Hit the deadline"],"I can choose what matters and plan backwards from a deadline.","Week map","See where your time really goes, then move one thing."],
+  ["Making a start","Setting a goal and starting without being asked.",["Why starting is hard","The five-minute version","Start without being asked"],"I can shrink a task until I can start it.","Five and go","Pick the five-minute version. Decide when and where. Count down and begin."],
+  ["Keeping my word","Being someone people can rely on.",["What trust is made of","Promise less, do more","Put it right"],"I can tell someone early when I can't do what I said.","Say it sooner","If you're going to be late, the best time to say so is now."]]],
+ ["Ready for the world",["Problem solving","Creativity"],[
+  ["Thinking it through","Solving problems and judging what's true.",["What's the real problem?","How do we know?","What if I'm wrong?"],"I can check a claim and change my mind.","What if I'm wrong?","Look for the best reason you might be mistaken."],
+  ["Living with tech and AI","Using AI well and staying in control online.",["Who's choosing my feed?","Ask AI better questions","Is this my view?"],"I can use AI to help me think, and still decide for myself.","Whose voice is that?","Is this what I think, or what my feed thinks?"],
+  ["Money and how businesses work","Managing money, and understanding how businesses earn it.",["Where the money goes","Price it and sell it","Did we make a profit?"],"I can work out if an idea makes money.","Cost, price, what's left","Three numbers that tell you if an idea works."]]]
+];
 const FORMS = {
   waitlist:"https://formspree.io/f/xoejwqwe",
   reserve:"https://formspree.io/f/xoejwqwe",
   apply:"https://formspree.io/f/xppqrwaw",
-  contact:"https://formspree.io/f/xoejwqwe"
+  contact:"https://formspree.io/f/xoejwqwe",
+  curriculum:"https://formspree.io/f/xoejwqwe"
 };
 const CAT_ICON = {
   "Understanding ADHD & autism":`<svg class="cat-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 20h5"/></svg>`,
@@ -1636,6 +1668,7 @@ home(){
   <p class="lede">Nobody can promise them a job. But employers expect more new roles than lost ones by 2030,<sup><a href="#why-src" aria-label="Source" onclick="event.preventDefault();document.getElementById('why-src').scrollIntoView({block:'center'})">1</a></sup> and what got us ahead ten years ago may not be enough to get one.</p>
   <p>So keep studying, and learn two more things. <b>What AI can do,</b> and how it can help you. And <b>what it can't do for you:</b> stay calm under pressure, win people round and start again after a setback.</p>
   <p>We help teenagers practise both, every week. Built for every brain, including ADHD and autism.</p>
+  <a class="why-more" href="#built">How we built the curriculum →</a>
   <p class="phones-note" id="why-src" style="text-align:left">1. World Economic Forum, <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/">Future of Jobs Report 2025</a>. A global forecast from a survey of large employers.</p>
 </section>
 <section class="stack sec-sessions" aria-labelledby="gets-h">
@@ -1667,6 +1700,7 @@ home(){
   <h2 id="parents-h">You don't need all the answers.</h2>
   <p class="lede">Nobody knows exactly what's coming. After every session you get a short note: what they practised, and one thing to try at home.</p>
   <p>We also give talks for parents, at school or online.</p>
+  <a class="why-more" href="#learn">See an example note →</a>
 </section>
 <section class="cta-band">
   <div class="stack">
@@ -1828,74 +1862,56 @@ famous(){
 </section>`;
 },
 learn(){
-  const M=(t,h,items)=>`<li><b>${t} · ${h}.</b> ${items}</li>`;
+  const skill=([n,d,w,can,tool,how])=>`<details class="sk"><summary>${n}</summary><div>
+        <p>${d}</p>
+        <ol class="sk-weeks">${w.map((t,i)=>`<li><span>Week ${i+1}</span>${t}</li>`).join("")}</ol>
+        <p><b>By the end:</b> “${can}”</p>
+        <p><b>The tool:</b> <span class="sk-tool">${tool}</span> ${how}</p>
+      </div></details>`;
   return `
 <section class="stack">
   <span class="eyebrow">What they learn · Years 7 to 11</span>
   <h1>Twelve skills for life, one at a time.</h1>
-  <p class="lede">Each skill runs for three weeks, at your school or at the weekend club. Built for every brain, including ADHD and autism. No diagnosis needed.</p>
+  <p class="lede">36 sessions a year. Every skill comes with three weeks of practice and one tool to keep. Built for every brain, including ADHD and autism. No diagnosis needed.</p>
+  <div class="btns"><a class="btn solid" href="#curriculum">Send me the curriculum</a><a class="btn" href="#built">How we built it</a></div>
 </section>
 <section class="stack sec-learn">
-  <h2>How each skill is taught</h2>
+  <h2>Three weeks on every skill</h2>
   <ol class="how-steps">
-    <li><span class="how-n" aria-hidden="true">1</span><h3>A story they already know</h3><p>From a film, a TV show or someone they follow. It shows this week's skill in action.</p></li>
-    <li><span class="how-n" aria-hidden="true">2</span><h3>An activity</h3><p>They try the skill themselves, up and moving.</p></li>
-    <li><span class="how-n" aria-hidden="true">3</span><h3>Their own story</h3><p>They spot where it shows up in their own life and decide what they'll do this week. Private unless they choose to share.</p></li>
+    <li><span class="how-n" aria-hidden="true">1</span><h3>Notice it</h3><p>What does this skill look like, and where does it show up in my life?</p></li>
+    <li><span class="how-n" aria-hidden="true">2</span><h3>Try it</h3><p>Practise it together, with a tool that has a name so it's easy to remember.</p></li>
+    <li><span class="how-n" aria-hidden="true">3</span><h3>Use it</h3><p>Take it out of the room. What happened when I used it for real?</p></li>
   </ol>
+  <p>Every session ends with one small step for the week. Over the year, those steps add up to their north star: the kind of person they want to be.</p>
 </section>
 <section class="stack">
-  <h2>The twelve skills</h2>
-  <p>Twelve skills in four strands. Each skill runs for three weeks, and every group follows the same order. The skills are the same from Year 7 to Year 11. The challenge grows with your teenager.</p>
+  <h2>The twelve skills, session by session</h2>
+  <p>Open a skill to see its three sessions, what they'll be able to do and the tool they'll keep. The skills are the same from Year 7 to Year 11. The challenge grows with your teenager.</p>
   <div class="quads">
-    <div class="card">
-      <h3>Know yourself</h3>
-      <span class="chips"><span>Adapting</span></span>
-      <ul class="ticks">
-        <li><b>Feelings and calm:</b> handling pressure, whatever is causing it.</li>
-        <li><b>Understanding my brain:</b> knowing how you work best, and asking for what you need.</li>
-        <li><b>Bouncing back:</b> recovering from a setback and going again.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Work with people</h3>
-      <span class="chips"><span>Listening</span><span>Speaking</span><span>Teamwork</span><span>Leadership</span></span>
-      <ul class="ticks">
-        <li><b>Talking and listening:</b> getting your point across, and hearing other people's.</li>
-        <li><b>Working as a team:</b> doing your part and sorting out disagreements.</li>
-        <li><b>Leading and persuading:</b> making a fair case and bringing people with you.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Get things done</h3>
-      <span class="chips"><span>Planning</span></span>
-      <ul class="ticks">
-        <li><b>Planning my time:</b> deciding what matters and meeting deadlines.</li>
-        <li><b>Making a start:</b> setting a goal and starting without being asked.</li>
-        <li><b>Keeping my word:</b> being someone people can rely on.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Ready for the world</h3>
-      <span class="chips"><span>Problem solving</span><span>Creativity</span></span>
-      <ul class="ticks">
-        <li><b>Thinking it through:</b> solving problems and judging what's true.</li>
-        <li><b>Living with tech and AI:</b> using AI well and staying in control online.</li>
-        <li><b>Money and how businesses work:</b> managing money, and understanding how businesses earn it.</li>
-      </ul>
-    </div>
+    ${SKILLS.map(([s,c,k])=>`<div class="card"><h3>${s}</h3><span class="chips">${c.map(x=>`<span>${x}</span>`).join("")}</span><div class="faq sk-list">${k.map(skill).join("")}</div></div>`).join("")}
   </div>
+  <p class="phones-note" style="text-align:left">Session names are working titles. We'll keep improving them as we pilot.</p>
   <ul class="ticks">
     <li><b>Autumn term:</b> Feelings and calm, understanding my brain, talking and listening, planning my time</li>
     <li><b>Spring term:</b> Bouncing back, working as a team, making a start, thinking it through</li>
     <li><b>Summer term:</b> Living with tech and AI, keeping my word, leading and persuading, money and how businesses work</li>
   </ul>
   <p>Every term covers all four strands, and every year starts with feelings and calm. Once a term, each group has a careers day with guest speakers, always with our team in the room.</p>
-  <div class="faq">
-    <details><summary>Why we built on Skills Builder</summary><div class="src-note">
-    <p style="margin:0 0 12px">We didn't want to invent our own list. The <a href="https://www.skillsbuilder.org/global/universal-framework" target="_blank" rel="noopener">Skills Builder Universal Framework</a> is the UK's shared language for essential skills. It works with most secondary schools and colleges, breaks each skill into clear steps, and has a version written for learners with additional needs. So the skills your teenager practises here are the ones their teachers already recognise. We add what it doesn't cover: feelings, knowing your own brain, AI and money. Skills Builder's <a href="https://www.skillsbuilder.org/global/essential-skills-tracker" target="_blank" rel="noopener">research</a> links higher essential skills with higher wages and greater life and job satisfaction.</p>
-    <p style="margin:0 0 12px">Our termly careers days follow the <a href="https://www.gatsbybenchmarks.org.uk/" target="_blank" rel="noopener">Gatsby Benchmarks</a>, the national standard for careers guidance in schools: encounters with employers and employees (Benchmark 5). We also drew on the skills employers rank highest in the <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/3-skills-outlook/" target="_blank" rel="noopener">World Economic Forum's Future of Jobs Report 2025</a>.</p>
-    <p style="margin:0 0 12px"><small>Inspired by these frameworks. We're not affiliated with or endorsed by Skills Builder, the Gatsby Foundation or the World Economic Forum.</small></p>
-    </div></details>
+</section>
+<section class="session-split sec-trust">
+  <div class="stack">
+    <span class="eyebrow">For parents</span>
+    <h2>After every session, you get a note.</h2>
+    <p class="lede">What they practised, and one thing to try at home. It takes a minute to read.</p>
+    <p>We talk about the skill, never about anything private your teenager shared. If we're ever worried about their safety, we follow our <a href="#safeguarding">safeguarding policy</a>.</p>
+  </div>
+  <div class="note-eg" role="group" aria-label="An example of the note parents get">
+    <span class="eyebrow">Example note</span>
+    <h3>Feelings and calm, week 1: Your body knows first</h3>
+    <p><b>What they practised:</b> spotting the first signs of pressure, like a tight jaw or a fast heartbeat, and putting a word on the feeling.</p>
+    <p><b>The tool:</b> <span class="sk-tool">Name it</span></p>
+    <p><b>Try it at home:</b> tell them where you feel stress first. Then ask, “Where do you notice it?” If they shrug, that's fine. You've gone first, and that's the bit that helps.</p>
+    <p><b>Next week:</b> Slow it down.</p>
   </div>
 </section>
 <section class="stack">
@@ -1907,8 +1923,8 @@ learn(){
     </div></details>
     <details><summary>Who runs the sessions</summary><div>
       <ul class="ticks">
-        <li>Staff trained in ADHD, autism and SEN, with a site head at every venue trained as a deputy safeguarding lead</li>
-        <li>Recognised training in autism, ADHD and sensory needs before their first session, refreshed every term</li>
+        <li>Every member of staff trained in ADHD, autism and SEN before their first session, with a site head at every venue trained as a deputy safeguarding lead</li>
+        <li>That training is recognised, covers sensory needs too, and is refreshed every term</li>
         <li>Never fewer than two adults in the room</li>
         <li>We're building a panel of advisers, such as an occupational therapist, a speech and language therapist and an educational psychologist, to review our sessions and training</li>
       </ul>
@@ -1918,6 +1934,108 @@ learn(){
 <section class="cta-band">
   <div class="stack"><span class="eyebrow">Two ways to join</span><h2>At your school, or at the weekend club.</h2><p>Schools can book a 20-minute call. Families can see how the weekend club works.</p></div>
   <div class="btns"><a class="btn solid" href="#book">Book a 20-minute call</a><a class="btn" href="#weekend">Weekend club</a></div>
+</section>`;
+},
+built(){
+  const src=(t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  return `
+<section class="stack">
+  <span class="eyebrow">How we built the curriculum</span>
+  <h1>It started with one question.</h1>
+  <p class="lede">Why do teenagers have to work out the most important skills on their own?</p>
+  <p>This page shows how we got from that question to 36 sessions: what we started with, who we asked, what the research says and what we changed.</p>
+  <div class="btns"><a class="btn solid" href="#curriculum">Send me the curriculum</a><a class="btn" href="#learn">See the twelve skills</a></div>
+</section>
+<section class="stack sec-learn">
+  <h2>How we built it, step by step</h2>
+  <ol class="steptl">
+    <li><div class="st-head"><b>We wrote two lists</b></div><p>One was skills for life, like handling feelings and getting on with people. The other was skills for work. There was so much overlap that we merged them.</p></li>
+    <li><div class="st-head"><b>We checked them against a framework schools know</b></div><p>The Skills Builder Universal Framework sets out eight essential skills: listening, speaking, problem solving, creativity, adapting, planning, leadership and teamwork. Our twelve cover all eight.</p></li>
+    <li><div class="st-head"><b>We added what was missing</b></div><p>Feelings. Knowing how your own brain works. Living with AI. Money. We also looked at the skills employers rank highest in the World Economic Forum's Future of Jobs Report 2025.</p></li>
+    <li><div class="st-head"><b>We asked the people who'd know</b></div><p>We held several consultations with SEN teachers, parents and teenagers.</p></li>
+    <li><div class="st-head"><b>We gave each skill time</b></div><p>One lesson isn't enough to change a habit. So every skill gets three weeks: notice it, try it, use it.</p></li>
+    <li><div class="st-head"><b>We set ourselves a rule</b></div><p>Every technique we teach needs a published source. If we can't find one, it doesn't go in a session.</p></li>
+    <li><div class="st-head"><b>We gave it a direction</b></div><p>Each young person works on a north star: the kind of person they want to be. Every week they take one small step towards it.</p></li>
+  </ol>
+</section>
+<section class="stack sec-sessions">
+  <h2>Who we asked</h2>
+  <p class="lede">We held several consultations with SEN teachers, parents and teenagers while we were building the curriculum. Each of them sees something we can't.</p>
+  <div class="how-steps">
+    <div class="ask"><h3>SEN teachers</h3><p>They know what helps a young person join in, and what puts them on the spot.</p></div>
+    <div class="ask"><h3>Parents</h3><p>They know what happens at home, and what they lie awake worrying about.</p></div>
+    <div class="ask"><h3>Teenagers</h3><p>They know what's useful, and what just feels like more school.</p></div>
+  </div>
+  <p>We're still asking. If you work with teenagers or you're raising one, <a href="#contact">tell us what you think</a>.</p>
+</section>
+<section class="stack">
+  <span class="eyebrow">When the evidence disagreed with us</span>
+  <h2>We planned a lot more mindfulness. Then we read the research.</h2>
+  <p class="lede">A large UK trial tested mindfulness lessons in 84 schools, with students aged 11 to 14. The lessons worked no better than what those schools already did. Students who were already at risk of mental health problems did slightly worse.</p>
+  <p>So we changed the plan. Our sessions have one quiet minute, and it's always a choice. We'd rather change our minds than teach something because it's popular.</p>
+  <p class="phones-note" style="text-align:left">Source: the MYRIAD trial, ${src("main results","https://www.psych.ox.ac.uk/publication_modal/1267925")} and ${src("who it helped and who it didn't","https://pubmed.ncbi.nlm.nih.gov/35820993/")}, 2022.</p>
+</section>
+<section class="stack sec-learn">
+  <h2>Some of the research behind the tools</h2>
+  <p>We tell you what each study found, and what it can't tell you.</p>
+  <div class="quads">
+    <div class="card"><h3>Name it</h3><p>In a brain-scan study, putting a word on an emotion was linked with a calmer response in the part of the brain that reacts to threat.</p><p><b>What it can't tell you:</b> it was a lab study with pictures, not a classroom.</p><p>${src("Lieberman and others, 2007","https://pubmed.ncbi.nlm.nih.gov/17576282/")}</p></div>
+    <div class="card"><h3>Five and go</h3><p>A review of 94 tests found that people who decide when, where and how they'll act are more likely to reach their goals.</p><p><b>What it can't tell you:</b> it covers many ages and goals, not only teenagers.</p><p>${src("Gollwitzer and Sheeran, 2006","https://kops.uni-konstanz.de/entities/publication/2e749bfb-8533-437c-8203-7e788c910c5f")}</p></div>
+    <div class="card"><h3>What if I'm wrong?</h3><p>In two experiments, asking people to consider the opposite worked better than telling them to be fair.</p><p><b>What it can't tell you:</b> the experiments are from 1984 and weren't about life online.</p><p>${src("Lord, Lepper and Preston, 1984","https://pubmed.ncbi.nlm.nih.gov/6527215/")}</p></div>
+    <div class="card"><h3>Their north star</h3><p>A US programme helped young people link who they are now with who they want to be, with practical steps. It was linked with better attendance.</p><p><b>What it can't tell you:</b> it was run in American schools, and ours isn't a copy of it.</p><p>${src("School-to-Jobs, Stanford SPARQ summary","https://sparq.stanford.edu/solutions/raise-grades-mapping-your-future-self")}</p></div>
+  </div>
+  <div class="faq">
+    <details><summary>Why we built on Skills Builder</summary><div class="src-note">
+    <p style="margin:0 0 12px">We didn't want to invent our own list. The <a href="https://www.skillsbuilder.org/global/universal-framework" target="_blank" rel="noopener">Skills Builder Universal Framework</a> is the UK's shared language for essential skills. It works with most secondary schools and colleges, breaks each skill into clear steps, and has a version written for learners with additional needs. So the skills your teenager practises here are the ones their teachers already recognise. We add what it doesn't cover: feelings, knowing your own brain, AI and money. Skills Builder's <a href="https://www.skillsbuilder.org/global/essential-skills-tracker" target="_blank" rel="noopener">research</a> links higher essential skills with higher wages and greater life and job satisfaction.</p>
+    <p style="margin:0 0 12px">Our termly careers days follow the <a href="https://www.gatsbybenchmarks.org.uk/" target="_blank" rel="noopener">Gatsby Benchmarks</a>, the national standard for careers guidance in schools: encounters with employers and employees (Benchmark 5). We also drew on the skills employers rank highest in the <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/3-skills-outlook/" target="_blank" rel="noopener">World Economic Forum's Future of Jobs Report 2025</a>.</p>
+    <p style="margin:0 0 12px"><small>Inspired by these frameworks. We're not affiliated with or endorsed by Skills Builder, the Gatsby Foundation or the World Economic Forum.</small></p>
+    </div></details>
+  </div>
+</section>
+<section class="stack sec-sessions">
+  <h2>Who's behind it</h2>
+  <div class="quads">
+    <div class="card"><h3>Elysse Lawrence</h3><p>Co-founder and Designated Safeguarding Lead. Elysse is neurodivergent, and grew up without a place where she could just be herself.</p></div>
+    <div class="card"><h3>Marcel Headlam</h3><p>Co-founder. Marcel has an MSc in Artificial Intelligence, has built AI tools for learning and has tutored GCSE Maths since 2021.</p></div>
+  </div>
+  <p>We're building a panel of advisers to review our sessions and training, such as an occupational therapist, a speech and language therapist and an educational psychologist. <a href="#team">Could that be you?</a></p>
+</section>
+<section class="cta-band">
+  <div class="stack"><span class="eyebrow">See it for yourself</span><h2>All 36 sessions, in one document.</h2><p>Have a read, then tell us what you'd change.</p></div>
+  <div class="btns"><a class="btn solid" href="#curriculum">Send me the curriculum</a><a class="btn" href="#book">Book a 20-minute call</a></div>
+</section>`;
+},
+curriculum(){
+  return `
+<section class="stack">
+  <span class="eyebrow">The curriculum</span>
+  <h1>Send me the curriculum.</h1>
+  <p class="lede">For schools and parents. Fill this in and you can open it straight away.</p>
+</section>
+<section class="session-split">
+<form class="form" id="curriculum-form" data-form="curriculum" action="${FORMS.curriculum}" method="POST" novalidate>
+  <input type="hidden" name="form_type" value="Curriculum request">
+  <input type="hidden" name="_subject" value="Curriculum request – Maverick Minds">
+  <input type="text" name="_gotcha" class="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <h2>Your details</h2>
+  ${field("cu-name","Your name",`<input id="cu-name" name="name" autocomplete="name" required>`)}
+  ${field("cu-email","Email address",`<input id="cu-email" name="email" type="email" autocomplete="email" required>`)}
+  ${field("cu-role","I'm a",`<select id="cu-role" name="role" required><option value="">Choose one</option><option>Teacher or school leader</option><option>Parent or carer</option><option>Someone else who works with young people</option><option>Something else</option></select>`)}
+  ${field("cu-school","School (optional)",`<input id="cu-school" name="school" autocomplete="organization">`)}
+  ${consent("cu-consent")}
+  <button type="submit" class="btn solid">Get the curriculum</button>
+  <p class="form-msg" role="status" aria-live="polite"></p>
+</form>
+<div class="stack">
+  <h2>What's inside</h2>
+  <ul class="ticks">
+    <li>All 36 session names, in the order we teach them</li>
+    <li>What a young person will be able to do after each skill</li>
+    <li>The tool they keep from each skill</li>
+    <li>How we built it, who we asked and the research we used</li>
+    <li>How it runs in a school</li>
+  </ul>
+</div>
 </section>`;
 },
 team(){
@@ -2052,6 +2170,7 @@ ${schoolFaq()}
   ${q("Does my teenager need a diagnosis?", `<p>No. Our youth club is for every teenager, including teenagers with ADHD, autism, or both (AuDHD), whether they're diagnosed, waiting for an assessment, or have never been assessed at all. Nobody has to prove anything to join.</p>`)}
   ${q("Which school years is it for?", `<p>Years 7 to 11. We group young people by key stage, Key Stage 3 (Years 7 to 9) and Key Stage 4 (Years 10 and 11), so each group works on what matters at their age.</p>`)}
   ${q("Is it only for neurodivergent kids?", `<p>No. Maverick Minds is for every young person in Years 7 to 11 (Key Stage 3 and 4). We design every session around how kids who have ADHD or ASD learn best: short bursts, movement, hands-on activities and a calm room. That's how most teenagers learn best, so every teenager gets more out of it.</p>`)}
+  ${q("How do I explain it to my teenager?", `<p>Keep it short and honest. You could say: “It's a club where you learn the stuff school doesn't have time for, like handling pressure and making money. It's hands-on, nobody gets graded and you can always pass. Try it, then tell me what you think.”</p><p>It helps to let them choose a friend to bring, and to show them the <a href="#learn">session names</a>.</p>`)}
   ${q("Can they bring a friend?", `<p>Yes, if their friend is in Years 7 to 11. Their friend's parent needs to reserve a place too, and you can tell us you'd like them to come together.</p>`)}
   ${q("Can I stay for the first session?", `<p>Yes. Many teenagers feel better knowing you're close by the first time. You can wait nearby in the venue, and we'll come and get you if your teenager needs you.</p>`)}
   ${q("Do you run holiday clubs?", `<p>Half-term holiday days are coming. Members will hear about dates first.</p>`)}
@@ -2069,7 +2188,7 @@ ${schoolFaq()}
   ${q("What if my teenager needs one-to-one support?", `<p>We'll plan it with you on your get-to-know-you call. One-to-one support for part of a session is included at no extra cost. If your teenager needs one-to-one support for the whole session, every week, we'll talk honestly with you about whether we're the right fit.</p>`)}
   ${q("What if my teenager has a meltdown or wants to leave?", `<p>That's okay, and they won't be in trouble. There's a quiet space they can use at any time without asking. A member of staff will stay nearby, keep things calm and use what you've told us helps your teenager.</p><p>If your teenager wants to go home, or we think they need you, we'll call you straight away. We'll talk it through with you at pickup.</p>`)}
   ${q("What if they don't enjoy it?", `<p>Tell us. We'll talk after the first session about what your teenager found hard and change what we can, such as where they sit, which activities they join or how they arrive. Some teenagers need two or three sessions to settle, and some prefer to come for part of a session at first, which is fine. There's no commitment to keep coming, and you can cancel your membership at any time.</p>`)}
-  ${q("What do the staff know about ADHD and autism?", `<p>Our sessions are run by staff trained in ADHD, autism and SEN. Every member of staff completes our training on ADHD, autism and sensory needs before their first session, as well as safeguarding training. See <a href="#safeguarding">safeguarding</a>.</p>`)}
+  ${q("What do the staff know about ADHD and autism?", `<p>Every member of staff completes our training on ADHD, autism and sensory needs before their first session, as well as safeguarding training. See <a href="#safeguarding">safeguarding</a>.</p>`)}
   ${q("Is this therapy, or instead of school?", `<p>No. We're not therapy or a medical service, and we don't replace school, SEN support, an EHC plan or CAMHS. We work alongside them. We'll never share anything about your teenager without your consent, unless we have a safeguarding concern.</p>`)}
 </div></div>
 <div class="faq-group"><h2>Money and booking</h2><div class="faq">
@@ -2207,7 +2326,7 @@ schools(){
     <span class="eyebrow">For enrichment, extended curriculum and co-curricular leads</span>
     <h1>A life skills club for your enrichment timetable.</h1>
     <p class="lede">Maverick Minds brings one hour a week of hands-on life skills to Key Stage 3 and 4, after school, from September 2027. It fits whatever you call your programme: enrichment, extended curriculum or co-curricular. Built for every brain, including ADHD and autism. No diagnosis needed.</p>
-    <p><a class="btn solid" href="#book">Book a 20-minute call</a></p>
+    <div class="btns"><a class="btn solid" href="#book">Book a 20-minute call</a><a class="btn" href="#curriculum">Send me the curriculum</a></div>
   </div>
   <div class="stack" style="gap:10px;background:var(--surface);border:2px solid var(--ink);border-radius:24px;padding:20px" role="img" aria-label="An example enrichment timetable with Maverick Minds in a one-hour after-school slot">
     <span class="eyebrow">Enrichment timetable · Key Stage 3 and 4</span>
@@ -2250,7 +2369,7 @@ schools(){
       <li>The same shape every week, so students know what's coming</li>
       <li>A quiet space to reset, any time, no questions asked</li>
       <li>Activities that don't need talking</li>
-      <li>Staff trained in autism, ADHD and sensory needs</li>
+      <li>Every member of staff trained in autism, ADHD and sensory needs before their first session</li>
     </ul>
   </div>
   <div class="stack">
@@ -2547,10 +2666,10 @@ function renderResults(){
 }
 
 const HOME_TITLE = document.title;
-const TITLES = {learn:"What they learn", weekend:"Weekend club", "adhd-autism":"ADHD and autism", story:"About us", library:"Guides for parents", famous:"Famous minds", team:"Join the team", safeguarding:"Safeguarding", faq:"Questions schools and parents ask", privacy:"Privacy notice", contact:"Contact us", complaints:"Complaints", book:"Book a 20-minute call", schools:"For schools", reserve:"Reserve a place", accessibility:"Accessibility"};
+const TITLES = {learn:"What they learn", built:"How we built the curriculum", curriculum:"Send me the curriculum", weekend:"Weekend club", "adhd-autism":"ADHD and autism", story:"About us", library:"Guides for parents", famous:"Famous minds", team:"Join the team", safeguarding:"Safeguarding", faq:"Questions schools and parents ask", privacy:"Privacy notice", contact:"Contact us", complaints:"Complaints", book:"Book a 20-minute call", schools:"For schools", reserve:"Reserve a place", accessibility:"Accessibility"};
 /* Where next? Each tile: page, section colour, title, line. The page you are on is left out. */
-const WHERE_FAMILIES = [["learn","sessions","What they learn","The 12 skills and how we teach them"],["library","learn","Guides","Free, sourced guides for parents"],["adhd-autism","learn","ADHD and autism","How the club works for your teenager"],["safeguarding","trust","Safeguarding","How we keep your teenager safe"],["weekend","sessions","Weekend club","The three-hour session and prices"],["faq","sessions","FAQ","Questions schools and parents ask"]];
-const WHERE_SCHOOLS = [["schools","team","For schools","The club on your enrichment timetable"],["book","team","Book a call","A 20-minute video call"],["safeguarding","trust","Safeguarding","How we keep young people safe"],["story","team","About us","Who runs Maverick Minds"],["learn","sessions","What they learn","The 12 skills and how we teach them"]];
+const WHERE_FAMILIES = [["learn","sessions","What they learn","The 12 skills, session by session"],["built","sessions","How we built it","Who we asked and the research we used"],["library","learn","Guides","Free, sourced guides for parents"],["adhd-autism","learn","ADHD and autism","How the club works for your teenager"],["safeguarding","trust","Safeguarding","How we keep your teenager safe"],["weekend","sessions","Weekend club","The three-hour session and prices"],["faq","sessions","FAQ","Questions schools and parents ask"]];
+const WHERE_SCHOOLS = [["built","sessions","How we built it","Who we asked and the research we used"],["schools","team","For schools","The club on your enrichment timetable"],["book","team","Book a call","A 20-minute video call"],["safeguarding","trust","Safeguarding","How we keep young people safe"],["story","team","About us","Who runs Maverick Minds"],["learn","sessions","What they learn","The 12 skills and how we teach them"]];
 function route(){
   const h = (location.hash||"#home").slice(1);
   let page = h, html;
@@ -2563,7 +2682,7 @@ function route(){
   setupListen();
   setupMotion();
   heroFilm();
-  const SEC = {"adhd-autism":"learn",reserve:"sessions",contact:"trust",learn:"sessions",weekend:"sessions",schools:"team",book:"team",complaints:"trust",story:"sessions",home:"sessions",sessions:"sessions",faq:"sessions",library:"learn",famous:"learn",team:"team",safeguarding:"trust",privacy:"trust",accessibility:"trust"};
+  const SEC = {"adhd-autism":"learn",built:"sessions",curriculum:"team",reserve:"sessions",contact:"trust",learn:"sessions",weekend:"sessions",schools:"team",book:"team",complaints:"trust",story:"sessions",home:"sessions",sessions:"sessions",faq:"sessions",library:"learn",famous:"learn",team:"team",safeguarding:"trust",privacy:"trust",accessibility:"trust"};
   $("#app").dataset.sec = SEC[page] || "sessions";
   const forSchools = page==="schools" || page==="book";
   const schoolsCta = forSchools || page==="home";
@@ -2640,7 +2759,8 @@ document.addEventListener("submit", async e=>{
       waitlist:"Thank you, you're on the list. Elysse or Marcel will be in touch soon.",
       reserve:"Thank you, your place is reserved. Elysse or Marcel will be in touch within 3 working days with a secure link to pay your £50 deposit.",
       apply:"Thank you, we've got your application. Elysse or Marcel will be in touch soon.",
-      contact:"Thank you, we've got your message. One of our team will reply within 5 working days."
+      contact:"Thank you, we've got your message. One of our team will reply within 5 working days.",
+      curriculum:Object.assign(document.createElement("span"),{innerHTML:'Thank you. <a href="maverick-minds-curriculum.pdf" target="_blank" rel="noopener"><b>Open the curriculum (PDF)</b></a>'})
     }[form.dataset.form]);
     msg.classList.add("ok");
   }catch(_){
