@@ -1751,11 +1751,11 @@ home(){
     <div class="btns"><a class="btn solid" href="#schools">Bring us to your school</a><a class="btn" href="#weekend">Life tutoring</a></div>
   </div>
   <figure class="hero-film">
-    <video id="hero-film" muted loop playsinline preload="metadata" poster="img/hero-story-desktop.jpg?v=31" role="img" aria-label="A short film with a narrator. If AI takes all the jobs, what happens to me? One day, a teenager we care about might ask us that question. What would we say? Let's picture a queue of 38 people. Twenty years ago, that's how many people applied for one graduate job. Now let's guess how many people apply today. Around 140. Now imagine all 140 people ask the same AI to write the perfect CV. So who gets the job? We think the job goes to the person who stays calm when a question throws them. Who genuinely listens, and asks an insightful question. Who sends a message afterwards, to say how much they want the job, and how much they enjoyed their time there. AI can help us get ready for the interview. But AI can't walk into the interview room for us. We want the teenagers at Maverick Minds to be the ones who stand out. Human intelligence is a skill. And skills can be practised. That's why, every week, teenagers practise one human skill at a time. So when a teenager asks how AI will affect their future job, they're not just asking about the job. They're asking who they're going to be. We can't answer that question for them. But together, we can help them work out who they want to be, and start becoming that person. We can work with you in many ways. At your school: one hour a week, and we bring everything. Start with a free assembly. At the weekend: life tutoring, in London. And online classes, wherever you are. Built for every brain, including ADHD and Autism. Maverick Minds. Be the one who stands out.">
-      <source src="img/hero-story-mobile.mp4?v=32" type="video/mp4" media="(max-width: 640px)">
-      <source src="img/hero-story-desktop.mp4?v=32" type="video/mp4">
+    <video id="hero-film" muted loop playsinline preload="metadata" poster="img/hero-story-desktop.jpg?v=34" role="img" aria-label="A short film with a narrator. If AI takes all the jobs, what happens to me? One day, a teenager we care about might ask us that question. What would we say? Twenty years ago, 38 people applied for one graduate job. Today, it's around 140. Imagine they all ask the same AI to write the perfect CV. Who gets the job? We think it's the person who stays calm when a question throws them. Who genuinely listens. Who sends a message afterwards, to say how much they enjoyed meeting everyone. AI can help us get ready for the interview. But it can't walk into the room for us. We want the teenagers at Maverick Minds to be the ones who stand out. Artificial intelligence is a tool. Human intelligence is a skill. And skills can be practised. That's why, every week, teenagers practise one human skill at a time. Built for every brain, including ADHD and Autism. So when a teenager asks what AI will do to their future, there's a bigger question underneath. If a machine can do what I can do, who am I? We can't answer that for them. But we can help them find out, and become the best version of themselves. At your school: one hour a week, and we bring everything. Start with a free assembly. At the weekend: life tutoring, in London. Book a free call first. And online classes, wherever you are. The first one is free. Maverick Minds. Be the one who stands out.">
+      <source src="img/hero-story-mobile.mp4?v=34" type="video/mp4" media="(max-width: 640px)">
+      <source src="img/hero-story-desktop.mp4?v=34" type="video/mp4">
     </video>
-    <img class="hero-film-still" id="hero-film-still" src="img/hero-story-desktop.jpg?v=31" alt="Maverick Minds. Be the one who stands out. Human intelligence is a skill." hidden>
+    <img class="hero-film-still" id="hero-film-still" src="img/hero-story-desktop.jpg?v=34" alt="Maverick Minds. Be the one who stands out. Human intelligence is a skill." hidden>
     <div class="hero-film-btns"><button type="button" class="hero-film-btn" id="hero-film-sound" aria-pressed="false">Sound on</button><button type="button" class="hero-film-btn" id="hero-film-btn" aria-pressed="false">Pause</button></div>
   </figure>
 </section>
@@ -1788,8 +1788,8 @@ home(){
   <h2 id="ways-h">At school, at the weekend, online or in the holidays.</h2>
   <div class="grid">
     <div class="card"><h3>At your school</h3><p>Life tutoring for a group of students, one hour a week after school. It can run under your school's name.</p><p><a href="#schools">For schools →</a></p></div>
-    <div class="card"><h3>At the weekend</h3><p>Life tutoring for three hours a week, with team games, lunch and an open social hour.</p><p><a href="#weekend">How life tutoring works →</a></p></div>
-    <div class="card"><h3>Online</h3><p>Live classes with our team, wherever you are. Dates and prices to come.</p><p><a href="#contact">Tell us you're interested →</a></p></div>
+    <div class="card"><h3>At the weekend</h3><p>Life tutoring for three hours a week, with team games, lunch and an open social hour. Start with a free call.</p><p><a href="#contact" data-topic="Book a free call">Book a free call →</a></p><p><a href="#weekend">How life tutoring works →</a></p></div>
+    <div class="card"><h3>Online</h3><p>Live classes with our team, wherever you are. Your first class is free. Dates and prices to come.</p><p><a href="#contact" data-topic="Online classes">Tell us you're interested →</a></p></div>
     <div class="card"><h3>In the holidays</h3><p>Short courses in half term. Dates to come.</p><p><a href="#contact">Tell us you're interested →</a></p></div>
   </div>
 </section>
@@ -2339,7 +2339,7 @@ privacy(){
 </div></article>`;
 },
 contact(){
-  const topics=["A chat to help shape our life tutoring","A question about life tutoring","Taster mornings","Places and trials","Membership and fees","I'm from a school or SENCO","A complaint","Press or partnerships","Something else"];
+  const topics=["A chat to help shape our life tutoring","A question about life tutoring","Book a free call","Online classes","Taster mornings","Places and trials","Membership and fees","I'm from a school or SENCO","A complaint","Press or partnerships","Something else"];
   return `
 <section class="stack">
   <span class="eyebrow">Contact us</span>
@@ -2566,6 +2566,7 @@ weekend(){
   <span class="eyebrow">Start here</span>
   <h2>Two-week trial: £50</h2>
   <p class="tn-small">Your teenager comes to two sessions, then you decide together. If they stay, the £50 counts towards their first month. If they don't, there's nothing more to pay.</p>
+  <p class="tn-small"><b>Not sure yet?</b> <a href="#contact" data-topic="Book a free call">Book a free call first</a>. Ask us anything, and we'll tell you honestly if we think it's a good fit.</p>
 </section>
 <section class="two">
   <div class="stack">
@@ -2648,7 +2649,7 @@ reserve(){
 <section class="stack">
   <span class="eyebrow">Life tutoring · Weekends in London · from September 2027</span>
   <h1>Reserve a place with a life tutor.</h1>
-  <p class="lede">Start with a two-week trial for £50. It holds your teenager's place and counts towards their first month if they stay. You get it back in full if we don't launch or your teenager doesn't start.</p>
+  <p class="lede">Start with a two-week trial for £50. It holds your teenager's place and counts towards their first month if they stay. You get it back in full if we don't launch or your teenager doesn't start. Want to talk first? <a href="#contact" data-topic="Book a free call">Book a free call</a>.</p>
 </section>
 <section class="stack">
   <div class="stack">
@@ -2900,7 +2901,7 @@ $("#skip").addEventListener("click", e=>{ e.preventDefault(); $("#app").focus();
 function heroFilm(){
   /* Calm mode: still image, no film. Reduced motion (device setting): film shows but waits for Play. */
   const v = document.getElementById("hero-film"); if(!v) return;
-  v.poster = matchMedia("(max-width: 640px)").matches ? "img/hero-story-mobile.jpg?v=31" : "img/hero-story-desktop.jpg?v=31";
+  v.poster = matchMedia("(max-width: 640px)").matches ? "img/hero-story-mobile.jpg?v=34" : "img/hero-story-desktop.jpg?v=34";
   const b = document.getElementById("hero-film-btn");
   const snd = document.getElementById("hero-film-sound");
   const img = document.getElementById("hero-film-still");
@@ -2939,7 +2940,7 @@ function heroFilm(){
     const swap = () => {
       if(!v.isConnected){ if(mq.removeEventListener) mq.removeEventListener("change", swap); return; }
       const t = v.currentTime;
-      v.poster = mq.matches ? "img/hero-story-mobile.jpg?v=31" : "img/hero-story-desktop.jpg?v=31";
+      v.poster = mq.matches ? "img/hero-story-mobile.jpg?v=34" : "img/hero-story-desktop.jpg?v=34";
       if(img) img.src = v.poster;
       v.load();
       v.addEventListener("loadedmetadata", () => {
