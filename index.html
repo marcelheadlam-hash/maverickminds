@@ -355,6 +355,9 @@ html.calm footer{border-top-color:var(--line)}
 @media (max-width:900px){.session-split{grid-template-columns:1fr;gap:40px}.split-side{position:static}}
 .foot-links a{display:inline-block;padding-block:10px}
 .why-more{display:inline-block;padding-block:8px}
+.tn-small{font-family:var(--body);font-weight:400;font-size:1rem;line-height:var(--lh)}
+.tn-trial h2{margin:0}
+.tn-trial.stack{margin-top:28px}
 .faq summary{padding-block:6px;align-items:center}
 .cta-band .eyebrow,#app .cta-band .eyebrow{color:var(--ink)}
 .cta-band .btn:not(.solid),#app .cta-band .btn:not(.solid){background:var(--surface)}
@@ -1624,7 +1627,7 @@ function applyForm(){
 
 /* Questions schools ask: shown on the schools page and at the top of the FAQ */
 const SCHOOL_FAQ = [
-  ["What does it cost?", "Two options. Your school can fund it: £120 a session, booked a term at a time, so £1,200 for a ten-week term. Or families can pay: £8 a student for each session, and it costs your school nothing but the room. A family-funded club needs at least 12 students to run."],
+  ["What does it cost?", "Your school can fund it, booked a term at a time, or families can pay for their own teenager's place. We'll go through the cost with you on a 20-minute call."],
   ["What does a term look like?", "Ten weeks: three skills, three weeks each, plus a careers day with guest speakers. That's nine skills in a school year. The other three start the second year."],
   ["Are your staff DBS checked and first aid trained?", "Yes. Every member of staff holds an Enhanced DBS check, and both founders hold a Level 3 Award in Emergency First Aid at Work."],
   ["Are you insured?", "We'll hold public liability insurance before our first session with you, and send you the certificate with your booking confirmation."],
@@ -2201,7 +2204,7 @@ ${schoolFaq()}
 </div></div>
 <div class="faq-group"><h2>Money and booking</h2><div class="faq">
   ${q("What's the difference between the group and the small group?", `<p>Both have the same three-hour session, skills and Social hour. The group has up to 40 teenagers with one adult for every 8, for £25 a session. The small group has up to 20 teenagers with one adult for every 5, for £30 a session, for teenagers who'd like more support. We'll help you choose on your get-to-know-you call.</p>`)}
-  ${q("How does the £50 deposit work?", `<p>It holds your teenager's place. We give it back after their first month. If we don't launch, or your teenager doesn't start with us, you get it back in full. If you change your mind, tell us before their first session and we'll refund it.</p>`)}
+  ${q("How does the two-week trial work?", `<p>It's £50 for your teenager's first two sessions, and it holds their place. If they stay, the £50 counts towards their first month, which includes those two sessions. If they'd rather not carry on, there's nothing more to pay. If we don't launch, or you change your mind before the first session, you get it back in full.</p>`)}
   ${q("Can I cancel my membership?", `<p>Yes, any time. There's no minimum term.</p>`)}
   ${q("What if my teenager misses a session?", `<p>Members can book a make-up session in another slot, so you don't lose out.</p>`)}
   ${q("How do refunds and cancellations work?", `<p>See our <a href="#fees">booking terms</a>. In short: if we cancel, you get a full refund, and if you cancel with enough notice, you get a refund or credit.</p>`)}
@@ -2236,7 +2239,7 @@ privacy(){
   </ul>
 
   <h2>Who can see it</h2>
-  <p>Only Elysse Lawrence and Marcel Headlam, plus session staff who need your teenager's profile to look after them. Our form provider, Formspree, stores form submissions on our behalf. Calls with schools are booked through Google Calendar and held on Google Meet, so Google stores those booking details on our behalf. When you pay a deposit or membership, our payment provider processes your card details, and we never see your full card number. We never sell your information. We only share it with others where the law requires, for example a safeguarding referral.</p>
+  <p>Only Elysse Lawrence and Marcel Headlam, plus session staff who need your teenager's profile to look after them. Our form provider, Formspree, stores form submissions on our behalf. Calls with schools are booked through Google Calendar and held on Google Meet, so Google stores those booking details on our behalf. When you pay for a trial or membership, our payment provider processes your card details, and we never see your full card number. We never sell your information. We only share it with others where the law requires, for example a safeguarding referral.</p>
 
   <h2>How long we keep it</h2>
   <ul>
@@ -2252,7 +2255,7 @@ privacy(){
 </div></article>`;
 },
 contact(){
-  const topics=["A chat to help shape our youth club","A question about the youth club","Taster mornings","Places and deposits","Membership and fees","I'm from a school or SENCO","A complaint","Press or partnerships","Something else"];
+  const topics=["A chat to help shape our youth club","A question about the youth club","Taster mornings","Places and trials","Membership and fees","I'm from a school or SENCO","A complaint","Press or partnerships","Something else"];
   return `
 <section class="stack">
   <span class="eyebrow">Contact us</span>
@@ -2366,7 +2369,7 @@ schools(){
     <div class="card"><h3>1. You choose the slot</h3><p>Your usual after-school slot, on the day that suits your timetable. The session works at 50 or 60 minutes. We need a classroom and a screen with sound.</p></div>
     <div class="card"><h3>2. We bring the rest</h3><p>Our staff, the session plan and all the materials. Your team doesn't plan, cover or mark anything. We can run it under your school's name.</p></div>
     <div class="card"><h3>3. Students sign up</h3><p>Open to every student in Years 7 to 11. We agree the group size with you. Nothing is tracked or graded.</p></div>
-    <div class="card"><h3>4. Book a term at a time</h3><p>Your school can fund the club at £120 a session, or families can pay £8 a student and it costs the school nothing.</p></div>
+    <div class="card"><h3>4. Book a term at a time</h3><p>Your school can fund the club, or families can pay for their own teenager's place. We'll go through the cost on the call.</p></div>
   </div>
 </section>
 <section class="two">
@@ -2462,7 +2465,7 @@ weekend(){
     <dl class="facts">
       <dt>Who</dt><dd>Every young person in Years 7 to 11, in two groups: Key Stage 3 (Years 7 to 9) and Key Stage 4 (Years 10 and 11). That includes teenagers with ADHD, autism or both, diagnosed or not.</dd>
       <dt>When</dt><dd>Once a week, 3 hours. We'll confirm the day before launch.</dd>
-      <dt>Price</dt><dd>£25 a session for the group, £30 for the small group, paid monthly. 25% off for brothers and sisters. <a href="#fees">See fees</a>.</dd>
+      <dt>Price</dt><dd>Two-week trial for £50. Then £25 a session for the group, £30 for the small group, paid monthly. 25% off for brothers and sisters. <a href="#fees">See fees</a>.</dd>
       <dt>Staff</dt><dd>Trained in ADHD, autism and SEN, all Enhanced DBS checked. 1 adult for every 8 teenagers in the group, and every 5 in the small group. One-to-one support included where needed.</dd>
       <dt>Where</dt><dd>London. We'll share the venue before launch.</dd>
     </dl>
@@ -2472,6 +2475,11 @@ weekend(){
   <span class="eyebrow">Prices and booking terms</span>
   <h2>Two group sizes. One simple price per session.</h2>
   <p class="lede">We've kept prices as low as we can while keeping groups well staffed. If cost is a barrier, please <a href="#contact">talk to us</a>.</p>
+</section>
+<section class="why-belief stack tn-trial">
+  <span class="eyebrow">Start here</span>
+  <h2>Two-week trial: £50</h2>
+  <p class="tn-small">Your teenager comes to two sessions, then you decide together. If they stay, the £50 counts towards their first month. If they don't, there's nothing more to pay.</p>
 </section>
 <section class="two">
   <div class="stack">
@@ -2526,9 +2534,9 @@ weekend(){
 </section>
 <section class="stack">
   <h2>Booking terms</h2>
-  <p class="updated">Last updated: 3 December 2026. We take payment by card.</p>
+  <p class="updated">Last updated: 24 December 2026. We take payment by card.</p>
   <div class="faq">
-    ${t("Deposit: £50",`<ul><li>Holds your teenager's place. Once we've confirmed it, we send a secure link to pay by card.</li><li>We refund it after your teenager's first month.</li><li>If we don't launch, or your teenager doesn't start with us, we refund it in full.</li><li>Changed your mind? Tell us before your teenager's first session and we'll refund it.</li><li>Refunds go back to your card within 10 working days.</li></ul>`)}
+    ${t("Two-week trial: £50",`<ul><li>Covers your teenager's first two sessions, in either group, and holds their place. Once we've confirmed it, we send a secure link to pay by card.</li><li>If they stay, the £50 counts towards their first month, which includes those two sessions.</li><li>If they don't want to carry on, tell us before the third session and there's nothing more to pay.</li><li>If we don't launch, or you tell us you've changed your mind before the first session, we refund it in full.</li><li>Refunds go back to your card within 10 working days.</li></ul>`)}
     ${t("Membership",`<ul><li>Taken by card at the start of each month, for that month's sessions, from your teenager's first session.</li><li><b>Cancel any time.</b> Your membership ends at the end of the month you've paid for, and you won't be charged again.</li><li><b>Missed a session?</b> Book a make-up session in another slot within 4 weeks, if places are free.</li></ul>`)}
     ${t("Pay as you go",`<ul><li>Paid by card when you book, by secure link.</li><li>Cancel at least 48 hours before for a full refund or a credit.</li><li>With less notice we can't usually refund, because we've arranged staff for your teenager. If we fill the place, you get a credit.</li><li>If your teenager is ill on the day, tell us before the session starts and we'll offer a credit.</li></ul>`)}
     ${t("If we need to cancel",`<p>Members get a make-up session or a refund for that week. Pay-as-you-go families get a full refund or credit, whichever you prefer.</p>`)}
@@ -2554,13 +2562,13 @@ reserve(){
 <section class="stack">
   <span class="eyebrow">Weekend club · London · from September 2027</span>
   <h1>Reserve a place at the weekend club.</h1>
-  <p class="lede">A £50 deposit holds your teenager's place. We give it back after their first month, or in full if we don't launch or your teenager doesn't start.</p>
+  <p class="lede">Start with a two-week trial for £50. It holds your teenager's place and counts towards their first month if they stay. You get it back in full if we don't launch or your teenager doesn't start.</p>
 </section>
 <section class="stack">
   <div class="stack">
     <h2>What happens next</h2>
     <ol class="steps">
-      <li><span>Elysse or Marcel confirms your place within 3 working days, with a link to pay the deposit.</span></li>
+      <li><span>Elysse or Marcel confirms your place within 3 working days, with a link to pay for the trial.</span></li>
       <li><span>A short questionnaire and a get-to-know-you call about your teenager.</span></li>
       <li><span>We build their plan, with a named host as their go-to adult.</span></li>
     </ol>
@@ -2765,7 +2773,7 @@ document.addEventListener("submit", async e=>{
     msg.innerHTML = `<svg class="tick-anim" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>`;
     msg.append({
       waitlist:"Thank you, you're on the list. Elysse or Marcel will be in touch soon.",
-      reserve:"Thank you, your place is reserved. Elysse or Marcel will be in touch within 3 working days with a secure link to pay your £50 deposit.",
+      reserve:"Thank you, your place is reserved. Elysse or Marcel will be in touch within 3 working days with a secure link to pay for your £50 two-week trial.",
       apply:"Thank you, we've got your application. Elysse or Marcel will be in touch soon.",
       contact:"Thank you, we've got your message. One of our team will reply within 5 working days.",
       curriculum:Object.assign(document.createElement("span"),{innerHTML:'Thank you. <a href="maverick-minds-curriculum.pdf" target="_blank" rel="noopener"><b>Open the curriculum (PDF)</b></a>'})
