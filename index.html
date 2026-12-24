@@ -1625,6 +1625,7 @@ function applyForm(){
 /* Questions schools ask: shown on the schools page and at the top of the FAQ */
 const SCHOOL_FAQ = [
   ["What does it cost?", "Two options. Your school can fund it: £120 a session, booked a term at a time, so £1,200 for a ten-week term. Or families can pay: £8 a student for each session, and it costs your school nothing but the room. A family-funded club needs at least 12 students to run."],
+  ["What does a term look like?", "Ten weeks: three skills, three weeks each, plus a careers day with guest speakers. That's nine skills in a school year. The other three start the second year."],
   ["Are your staff DBS checked and first aid trained?", "Yes. Every member of staff holds an Enhanced DBS check, and both founders hold a Level 3 Award in Emergency First Aid at Work."],
   ["Are you insured?", "We'll hold public liability insurance before our first session with you, and send you the certificate with your booking confirmation."],
   ["What do you need from us?", "A classroom, a screen with sound, and a member of your staff in the room for the session."],
@@ -1632,7 +1633,7 @@ const SCHOOL_FAQ = [
   ["Does it work for students with SEND?", "Yes. Sessions are built for every brain, including ADHD and autism. They follow the same shape every week and include activities that don't need talking. Tell us what a student needs and we'll plan for it."],
   ["How does it fit our frameworks?", "The twelve skills cover all eight in the Skills Builder Universal Framework. They sit under the character, wellbeing, leadership and careers headings most schools already use. We're not affiliated with Skills Builder."],
   ["What if we want to stop?", "You book a term at a time. You can stop at the end of any half term with four weeks' notice."],
-  ["Will you tell parents about your weekend club?", "Only with your agreement. We'd like to send parents a short note each half term about what their teenager practised, and it mentions our weekend club."],
+  ["Will you tell parents about your weekend club?", "Only with your agreement. We'd like to send parents a short note each half term about what their teenager practised, and it mentions our weekend club. If you'd like notes more often, just ask."],
   ["How do we start?", `With a free 20-minute assembly, or <a href="#book">a 20-minute call</a>.`]
 ];
 const schoolFaq = ()=>SCHOOL_FAQ.map(([t,b])=>`<details><summary>${t}</summary><div><p>${b}</p></div></details>`).join("\n");
@@ -1698,7 +1699,7 @@ home(){
 <section class="stack sec-trust" aria-labelledby="parents-h">
   <span class="eyebrow">For parents</span>
   <h2 id="parents-h">You don't need all the answers.</h2>
-  <p class="lede">Nobody knows exactly what's coming. After every session you get a short note: what they practised, and one thing to try at home.</p>
+  <p class="lede">Nobody knows exactly what's coming. You get a short note about what they practised, with one thing to try at home. It comes after every weekend club session, or each half term if the club runs at their school.</p>
   <p>We also give talks for parents, at school or online.</p>
   <a class="why-more" href="#learn">See an example note →</a>
 </section>
@@ -1872,7 +1873,7 @@ learn(){
 <section class="stack">
   <span class="eyebrow">What they learn · Years 7 to 11</span>
   <h1>Twelve skills for life, one at a time.</h1>
-  <p class="lede">36 sessions a year. Every skill comes with three weeks of practice and one tool to keep. Built for every brain, including ADHD and autism. No diagnosis needed.</p>
+  <p class="lede">Every skill comes with three weeks of practice and one tool to keep. Built for every brain, including ADHD and autism. No diagnosis needed.</p>
   <div class="btns"><a class="btn solid" href="#curriculum">Send me the curriculum</a><a class="btn" href="#built">How we built it</a></div>
 </section>
 <section class="stack sec-learn">
@@ -1891,18 +1892,25 @@ learn(){
     ${SKILLS.map(([s,c,k])=>`<div class="card"><h3>${s}</h3><span class="chips">${c.map(x=>`<span>${x}</span>`).join("")}</span><div class="faq sk-list">${k.map(skill).join("")}</div></div>`).join("")}
   </div>
   <p class="phones-note" style="text-align:left">Session names are working titles. We'll keep improving them as we pilot.</p>
-  <ul class="ticks">
-    <li><b>Autumn term:</b> Feelings and calm, understanding my brain, talking and listening, planning my time</li>
-    <li><b>Spring term:</b> Bouncing back, working as a team, making a start, thinking it through</li>
-    <li><b>Summer term:</b> Living with tech and AI, keeping my word, leading and persuading, money and how businesses work</li>
-  </ul>
-  <p>Every term covers all four strands, and every year starts with feelings and calm. Once a term, each group has a careers day with guest speakers, always with our team in the room.</p>
+  <div class="quads">
+    <div class="card"><h3>At the weekend club</h3><p>All twelve skills in a year, four each term. That's 36 sessions, and every term covers all four strands.</p><ul class="ticks">
+      <li><b>Autumn:</b> Feelings and calm, understanding my brain, talking and listening, planning my time</li>
+      <li><b>Spring:</b> Bouncing back, working as a team, making a start, thinking it through</li>
+      <li><b>Summer:</b> Living with tech and AI, keeping my word, leading and persuading, money and how businesses work</li></ul></div>
+    <div class="card"><h3>At your school</h3><p>A ten-week term: three skills and a careers day. That's nine skills in a school year.</p><ul class="ticks">
+      <li><b>Autumn:</b> Feelings and calm, understanding my brain, talking and listening</li>
+      <li><b>Spring:</b> Bouncing back, working as a team, making a start</li>
+      <li><b>Summer:</b> Living with tech and AI, leading and persuading, money and how businesses work</li>
+      <li><b>Start of year two:</b> Planning my time, thinking it through, keeping my word</li></ul></div>
+  </div>
+  <p>Every new group starts with feelings and calm. Once a term, each group has a careers day with guest speakers, always with our team in the room.</p>
 </section>
 <section class="session-split sec-trust">
   <div class="stack">
     <span class="eyebrow">For parents</span>
-    <h2>After every session, you get a note.</h2>
-    <p class="lede">What they practised, and one thing to try at home. It takes a minute to read.</p>
+    <h2>You get a note about what they practised.</h2>
+    <p class="lede">With one thing to try at home. It takes a minute to read.</p>
+    <p><b>Weekend club:</b> after every session. <b>At your school:</b> each half term, if the school agrees.</p>
     <p>We talk about the skill, never about anything private your teenager shared. If we're ever worried about their safety, we follow our <a href="#safeguarding">safeguarding policy</a>.</p>
   </div>
   <div class="note-eg" role="group" aria-label="An example of the note parents get">
@@ -2033,7 +2041,7 @@ curriculum(){
     <li>What a young person will be able to do after each skill</li>
     <li>The tool they keep from each skill</li>
     <li>How we built it, who we asked and the research we used</li>
-    <li>How it runs in a school</li>
+    <li>How a ten-week term runs in a school</li>
   </ul>
 </div>
 </section>`;
@@ -2342,7 +2350,7 @@ schools(){
 </section>
 <section class="stack">
   <h2>Twelve skills that sit between subjects</h2>
-  <p class="lede">Your timetable has clubs for sport, music and coding. This one is for handling pressure, working in a team and getting started without a reminder. Each skill runs for three weeks, so one term covers up to four skills.</p>
+  <p class="lede">Your timetable has clubs for sport, music and coding. This one is for handling pressure, working in a team and getting started without a reminder. A ten-week term covers three skills, three weeks each, plus a careers day.</p>
   <p>Most outside clubs we see on school timetables are sport or debating. This is the one that isn't. If you already run wellbeing or mentoring groups, we add to them.</p>
   <div class="grid four">
     <div class="card"><h3>Know yourself</h3><p>Feelings and calm</p><p>Understanding my brain</p><p>Bouncing back</p></div>
