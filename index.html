@@ -1787,7 +1787,7 @@ home(){
   <span class="eyebrow">Ways to join</span>
   <h2 id="ways-h">At school, at the weekend, online or in the holidays.</h2>
   <div class="grid">
-    <div class="card"><h3>At your school</h3><p>Life tutoring for a group of students, one hour a week after school. It can run under your school's name. Start with a free assembly.</p><p><a href="#schools">For schools →</a></p></div>
+    <div class="card"><h3>At your school</h3><p>Life skills for a group of students, one hour a week after school. It can run under your school's name. Start with a free assembly.</p><p><a href="#schools">For schools →</a></p></div>
     <div class="card"><h3>At the weekend</h3><p>Life tutoring for three hours a week, with team games, lunch and an open social hour. Start with a free call.</p><p><a href="#contact" data-topic="Book a free call">Book a free call →</a></p><p><a href="#weekend">How life tutoring works →</a></p></div>
     <div class="card"><h3>Online</h3><p>Live classes with our team, wherever you are. Your first class is free. Dates and prices to come.</p><p><a href="#contact" data-topic="Online classes">Tell us you're interested →</a></p></div>
     <div class="card"><h3>In the holidays</h3><p>Short courses in half term. Dates to come.</p><p><a href="#contact">Tell us you're interested →</a></p></div>
@@ -2419,8 +2419,8 @@ schools(){
 <section class="two" style="align-items:center">
   <div class="stack">
     <span class="eyebrow">For enrichment, extended curriculum and co-curricular leads</span>
-    <h1>Life tutoring for your enrichment timetable.</h1>
-    <p class="lede">Maverick Minds brings one hour a week of life tutoring, with hands-on life skills, to Key Stage 3 and 4, after school, from September 2027. It fits whatever you call your programme: enrichment, extended curriculum or co-curricular. Built for every brain, including ADHD and autism. No diagnosis needed.</p>
+    <h1>Life skills for your enrichment timetable. We plan it, staff it and bring everything.</h1>
+    <p class="lede">One hour a week after school for Key Stage 3 and 4, from September 2027. It fits whatever you call your programme: enrichment, extended curriculum or co-curricular. Built for every brain, including ADHD and autism. No diagnosis needed.</p>
     <div class="btns"><a class="btn solid" href="#book">Book a 20-minute call</a><a class="btn" href="#curriculum">Send me the curriculum</a></div>
   </div>
   <div class="stack" style="gap:10px;background:var(--surface);border:2px solid var(--ink);border-radius:24px;padding:20px" role="img" aria-label="An example enrichment timetable with Maverick Minds in a one-hour after-school slot">
@@ -2486,6 +2486,11 @@ schools(){
 <section class="stack">
   <h2>Where we fit in your framework</h2>
   <p class="lede">Many schools file clubs under character or personal development headings. Our twelve skills sit under the ones you already use.</p>
+  <div class="why-belief stack">
+    <h3>The government's enrichment framework</h3>
+    <p>In June 2026, the Department for Education set out what a good enrichment offer looks like. It says every student should have access to activities that build "wider life and future skills", and that schools should explore working with outside partners. We can help you with both.</p>
+    <p class="tn-small">Source: <a href="https://www.gov.uk/government/publications/the-enrichment-framework-for-schools-and-colleges/enrichment-benchmarks" target="_blank" rel="noopener">Enrichment benchmarks, GOV.UK</a> (benchmarks 2 and 6). This is guidance, not a legal requirement. The Department for Education doesn't endorse Maverick Minds.</p>
+  </div>
   <div class="stack" style="gap:10px">
     <div style="display:flex;gap:16px;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 18px"><div style="flex:0 0 220px;font-weight:700;color:var(--sec)">Character and resilience</div><div>Bouncing back, Making a start, Keeping my word</div></div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 18px"><div style="flex:0 0 220px;font-weight:700;color:var(--sec)">Wellbeing</div><div>Feelings and calm, Understanding my brain</div></div>
@@ -2774,7 +2779,7 @@ const TITLES = {teenagers:"For teenagers", learn:"What they learn", built:"How w
 /* Where next? Each tile: page, section colour, title, line. The page you are on is left out. */
 const WHERE_FAMILIES = [["learn","sessions","What they learn","The 12 skills, session by session"],["built","sessions","How we built it","Who we asked and the research we used"],["library","learn","Guides","Free, sourced guides for parents"],["adhd-autism","learn","ADHD and autism","How it works for your teenager"],["safeguarding","trust","Safeguarding","How we keep your teenager safe"],["weekend","sessions","Life tutoring","The three-hour session and prices"],["faq","sessions","FAQ","Questions schools and parents ask"]];
 const WHERE_TEENS = [["famous","learn","Famous minds","People whose brains worked differently"],["learn","sessions","The 12 skills","What we do, session by session"],["story","team","About us","Who you'd meet"],["safeguarding","trust","Safeguarding","How we keep you safe"]];
-const WHERE_SCHOOLS = [["built","sessions","How we built it","Who we asked and the research we used"],["schools","team","For schools","Life tutoring on your enrichment timetable"],["book","team","Book a call","A 20-minute video call"],["safeguarding","trust","Safeguarding","How we keep young people safe"],["story","team","About us","Who runs Maverick Minds"],["learn","sessions","What they learn","The 12 skills and how we teach them"]];
+const WHERE_SCHOOLS = [["built","sessions","How we built it","Who we asked and the research we used"],["schools","team","For schools","Life skills for your enrichment timetable"],["book","team","Book a call","A 20-minute video call"],["safeguarding","trust","Safeguarding","How we keep young people safe"],["story","team","About us","Who runs Maverick Minds"],["learn","sessions","What they learn","The 12 skills and how we teach them"]];
 function route(){
   const h = (location.hash||"#home").slice(1);
   let page = h, html;
