@@ -2113,8 +2113,9 @@ curriculum(){
   return `
 <section class="stack">
   <span class="eyebrow">The curriculum</span>
-  <h1>Send me the curriculum.</h1>
-  <p class="lede">For schools and parents. Fill this in and you can open it straight away.</p>
+  <h1>See what your teenagers would practise, week by week.</h1>
+  <p class="lede">36 sessions on the skills school doesn't always have time for, like handling pressure, working with people and getting started.</p>
+  <p>For schools and parents. Fill this in and you can open the curriculum straight away.</p>
 </section>
 <section class="session-split">
 <form class="form" id="curriculum-form" data-form="curriculum" action="${FORMS.curriculum}" method="POST" novalidate>
@@ -2126,12 +2127,20 @@ curriculum(){
   ${field("cu-email","Email address",`<input id="cu-email" name="email" type="email" autocomplete="email" required>`)}
   ${field("cu-role","I'm a",`<select id="cu-role" name="role" required><option value="">Choose one</option><option>Teacher or school leader</option><option>Parent or carer</option><option>Someone else who works with young people</option><option>Something else</option></select>`)}
   ${field("cu-school","School (optional)",`<input id="cu-school" name="school" autocomplete="organization">`)}
+  ${field("cu-help","What would you most like help with? (optional)",`<textarea id="cu-help" name="help_with" rows="3"></textarea>`,"Please don't include a young person's name or medical details.")}
   ${consent("cu-consent")}
   <button type="submit" class="btn solid">Get the curriculum</button>
   <p class="form-msg" role="status" aria-live="polite"></p>
 </form>
 <div class="stack">
   <h2>What's inside</h2>
+  <div class="note-eg" role="group" aria-label="An example from the curriculum">
+    <span class="eyebrow">One example</span>
+    <h3>Feelings and calm, weeks 1 to 3</h3>
+    <p><b>Before:</b> pressure builds, and they don't notice until it's too much.</p>
+    <p><b>What they practise:</b> spotting the first signs, then slowing down.</p>
+    <p><b>The aim:</b> “I can spot pressure early and slow myself down.”</p>
+  </div>
   <ul class="ticks">
     <li>All 36 session names, in the order we teach them</li>
     <li>What a young person will be able to do after each skill</li>
@@ -2309,7 +2318,7 @@ privacy(){
 <article class="doc"><div class="stack">
   <span class="eyebrow">Privacy notice</span>
   <h1>How we use your information</h1>
-  <p class="updated">Last updated: 15 December 2026</p>
+  <p class="updated">Last updated: 29 December 2026</p>
 
   <h2>Who we are</h2>
   <p>Maverick Minds is a trading name of Afterglow LTD (Company No. 16506837). We decide how your information is used, which makes us the data controller. Contact us at <span class="sel">info@maverickminds.co.uk</span>.</p>
@@ -2319,6 +2328,7 @@ privacy(){
     <li><b>Place reservations:</b> your name, email, your teenager's school year and your postcode area. If you reserved before 15 December 2026, the form also asked for your phone number, how you'd like to be contacted, your teenager's first name, the session time and group size you'd prefer, how you heard about us and, only if you chose to tell us, whether your teenager has ADHD or ASD. That answer is health information, so we only kept it if you ticked the box giving your explicit consent, and you can ask us to delete it at any time.</li>
     <li><b>Waiting list:</b> your name, email, phone number if you give it, how you'd like to be contacted, your teenager's age, your area and how you heard about us.</li>
     <li><b>Questionnaire (now closed):</b> if you answered our questionnaire before December 2026, we hold whether you're a parent or work in a school, your answers, and your email if you chose to give it. We use answers to design our sessions and may quote them anonymously.</li>
+    <li><b>Curriculum requests:</b> your name, email, your role, your school if you give it and, if you choose to tell us, what you'd like help with.</li>
     <li><b>Calls with schools:</b> when you book a call, your name, email, school name and role, and the time you chose.</li>
     <li><b>Team applications:</b> your name, contact details, the role you're interested in, your experience, DBS status and availability.</li>
     <li><b>Before your teenager's first session:</b> information about your teenager from the questionnaire and the get-to-know-you call, such as their interests, sensory profile, what helps them, any diagnosis you choose to share, medication and who can collect them. We only ask for this when you're booking a place. We add notes from monthly check-ins to their profile.</li>
@@ -2338,6 +2348,7 @@ privacy(){
   <ul>
     <li>Place reservations: while your teenager attends, or 12 months after we last contacted you if they don't start.</li>
     <li>Waiting list details: until you ask us to remove them, or 12 months after we last contacted you.</li>
+    <li>Curriculum requests: until you ask us to remove them, or 12 months after we last contacted you.</li>
     <li>Unsuccessful applications: 6 months.</li>
     <li>Teenager profiles: while your teenager attends, then 12 months after they leave.</li>
     <li>Safeguarding records: as long as the law and safeguarding guidance require.</li>
@@ -2876,6 +2887,7 @@ document.addEventListener("submit", async e=>{
       msg.textContent = detail ? `That didn't send: ${detail}` : "That didn't send. Please try again in a moment.";
       msg.classList.add("err"); return;
     }
+    const role = (form.querySelector("#cu-role")||{}).value || "";
     form.reset();
     form.querySelectorAll("[id]").forEach(el=>delete DRAFT[el.id]);
     msg.innerHTML = `<svg class="tick-anim" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>`;
@@ -2884,7 +2896,10 @@ document.addEventListener("submit", async e=>{
       reserve:"Thank you, your place is reserved. Marcel or Elysse will be in touch within 3 working days with a secure link to pay for your £50 two-week trial.",
       apply:"Thank you, we've got your application. Marcel or Elysse will be in touch soon.",
       contact:"Thank you, we've got your message. One of our team will reply within 5 working days.",
-      curriculum:Object.assign(document.createElement("span"),{innerHTML:'Thank you. <a href="maverick-minds-curriculum.pdf" target="_blank" rel="noopener"><b>Open the curriculum (PDF)</b></a>'})
+      curriculum:Object.assign(document.createElement("span"),{innerHTML:'Thank you. <a href="maverick-minds-curriculum.pdf" target="_blank" rel="noopener"><b>Open the curriculum (PDF)</b></a>' + (
+        role==="Teacher or school leader" ? '<br><br>Want to see it with your students? <a href="#contact" data-topic="I\'m from a school or SENCO">Ask for a free assembly</a>, or <a href="#book">book a 20-minute call</a>.' :
+        role==="Parent or carer" ? '<br><br>Want to talk it through? <a href="#contact" data-topic="Book a free call">Book a free call</a>.' :
+        '<br><br>Have a question? <a href="#contact">Send us a message</a>.')})
     }[form.dataset.form]);
     msg.classList.add("ok");
   }catch(_){
