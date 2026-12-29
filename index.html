@@ -389,11 +389,19 @@ html.calm footer{border-top-color:var(--line)}
 @media (max-width:820px){.grid.commit{grid-template-columns:1fr}}
 .hero-film video,.hero-film-still{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;background:#FFFAF4;box-shadow:6px 6px 0 var(--ink)}
 @media (max-width:640px){.hero-film video,.hero-film-still{aspect-ratio:9/16}}
-.hero-film-btns{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
+.hero-film video{cursor:pointer}
+.hero-film video:fullscreen{border-radius:0;box-shadow:none;object-fit:contain;background:#000}
+.hero-film-btns{display:flex;align-items:center;gap:12px;margin-top:20px}
+.hero-film-seek{flex:1;min-width:0;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;--p:0%}
+.hero-film-seek::-webkit-slider-runnable-track{height:8px;border-radius:8px;border:1px solid var(--ink);background:linear-gradient(to right,var(--spark) var(--p),var(--surface) var(--p))}
+.hero-film-seek::-moz-range-track{height:8px;border-radius:8px;border:1px solid var(--ink);background:linear-gradient(to right,var(--spark) var(--p),var(--surface) var(--p))}
+.hero-film-seek::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--spark);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--ink)}
+.hero-film-seek::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--spark);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--ink)}
+.hero-film-time{font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hero-film-btn{font:700 .9rem/1 var(--body,inherit);padding:13px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer}
 html.calm .hero-film video,html.calm .hero-film-still{box-shadow:none}
 html.calm .hero-film-btns{display:none}
-@media (max-width:640px){.hero-film{display:flex;flex-direction:column;align-items:flex-end;gap:12px}.hero-film-btns{position:static}.hero-film-btn{border-color:var(--on-hero)}}
+@media (max-width:640px){.hero-film-btns{flex-wrap:wrap;justify-content:space-between;gap:4px 8px}.hero-film-seek{order:-2;flex:1 1 60%}.hero-film-time{order:-1}.hero-film-btn{flex:1 1 auto;padding:13px 10px}}
 .loop{display:flex;flex-direction:column;gap:14px;position:relative}
 .loop-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
 .loop-steps li{position:relative;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:4px;text-align:center;border:2px solid var(--c-sessions);background:var(--c-sessions-soft)}
@@ -1756,7 +1764,7 @@ home(){
       <source src="img/hero-story-desktop.mp4?v=34" type="video/mp4">
     </video>
     <img class="hero-film-still" id="hero-film-still" src="img/hero-story-desktop.jpg?v=34" alt="Maverick Minds. Be the one who stands out. Human intelligence is a skill." hidden>
-    <div class="hero-film-btns"><button type="button" class="hero-film-btn" id="hero-film-sound" aria-pressed="false">Sound on</button><button type="button" class="hero-film-btn" id="hero-film-btn" aria-pressed="false">Pause</button></div>
+    <div class="hero-film-btns" role="group" aria-label="Film controls"><button type="button" class="hero-film-btn" id="hero-film-btn">Pause</button><input type="range" id="hero-film-seek" class="hero-film-seek" min="0" max="97" step="0.1" value="0" aria-label="Choose where the film starts"><span class="hero-film-time" id="hero-film-time">0:00 / 1:37</span><button type="button" class="hero-film-btn" id="hero-film-sound">Sound on</button><button type="button" class="hero-film-btn" id="hero-film-full">Full screen</button></div>
   </figure>
 </section>
 <section class="stack sec-sessions" aria-labelledby="why-h">
@@ -2918,11 +2926,11 @@ function heroFilm(){
   if(img) img.src = v.poster;
   const calm = document.documentElement.classList.contains("calm");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const setBtn = paused => { v.dataset.paused = paused ? "1" : "0"; if(b){ b.textContent = paused ? "Play" : "Pause"; b.setAttribute("aria-pressed", String(paused)); } };
+  const setBtn = paused => { v.dataset.paused = paused ? "1" : "0"; if(b){ b.textContent = paused ? "Play" : "Pause"; } };
   const start = () => { v.hidden = false; if(img) img.hidden = true; setBtn(false); v.play().catch(()=>{}); };
   if(calm){
     v.pause(); v.hidden = true; if(img) img.hidden = false;
-    v.muted = true; if(snd){ snd.textContent = "Sound on"; snd.setAttribute("aria-pressed","false"); }
+    v.muted = true; if(snd) snd.textContent = "Sound on";
   } else {
     v.hidden = false; if(img) img.hidden = true;
     if(!v.dataset.paused) setBtn(reduced);
@@ -2933,8 +2941,8 @@ function heroFilm(){
     snd.addEventListener("click", ()=>{
       const turnOn = v.muted;
       v.muted = !turnOn;
-      if(turnOn){ v.currentTime = 0; start(); }
-      snd.textContent = turnOn ? "Sound off" : "Sound on"; snd.setAttribute("aria-pressed", String(turnOn));
+      if(turnOn){ if(!v.dataset.sought) v.currentTime = 0; start(); }
+      snd.textContent = turnOn ? "Sound off" : "Sound on";
     });
   }
   if(b && !b.dataset.ready){
@@ -2942,6 +2950,36 @@ function heroFilm(){
     b.addEventListener("click", ()=>{
       if(v.dataset.paused==="1") start(); else { setBtn(true); v.pause(); }
     });
+  }
+  /* Player bar: drag to any point, tap the film to pause or play, full screen. */
+  const seek = document.getElementById("hero-film-seek"), time = document.getElementById("hero-film-time"), full = document.getElementById("hero-film-full");
+  if(seek && !seek.dataset.ready){
+    seek.dataset.ready="1";
+    const mmss = t => Math.floor(t/60) + ":" + String(Math.floor(t%60)).padStart(2,"0");
+    const show = t => {
+      const d = v.duration || 97.17;
+      seek.max = d; seek.value = t; seek.style.setProperty("--p", (t/d*100) + "%");
+      seek.setAttribute("aria-valuetext", mmss(t) + " of " + mmss(d));
+      if(time) time.textContent = mmss(t) + " / " + mmss(d);
+    };
+    const go = t => { t = Math.max(0, Math.min(t, (v.duration || 97) - .1)); v.dataset.sought = "1"; v.currentTime = t; show(t); };
+    seek.addEventListener("input", () => go(+seek.value));
+    seek.addEventListener("keydown", e => {
+      const step = {ArrowRight:5, ArrowUp:5, ArrowLeft:-5, ArrowDown:-5}[e.key];
+      if(step){ e.preventDefault(); go(v.currentTime + step); }
+    });
+    v.addEventListener("timeupdate", () => { if(!v.seeking) show(v.currentTime); });
+    v.addEventListener("loadedmetadata", () => show(v.currentTime));
+    v.addEventListener("click", () => { if(document.fullscreenElement !== v) b.click(); });
+    /* Keep our button right when the film is paused or played from full screen or a headset. */
+    v.addEventListener("play", () => setBtn(false));
+    v.addEventListener("pause", () => { if(!document.hidden && !v.hidden && !v.seeking && v.isConnected && v.readyState > 2) setBtn(true); });
+    v.addEventListener("volumechange", () => { if(snd) snd.textContent = v.muted ? "Sound on" : "Sound off"; });
+    if(full){
+      const fs = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen;
+      if(!fs) full.hidden = true;
+      else full.addEventListener("click", () => { const p = fs.call(v); if(p && p.catch) p.catch(()=>{}); });
+    }
   }
   /* The browser picks the phone or desktop film only on first load. If the window later crosses 640px, pick again so the film matches its frame. */
   if(!v.dataset.mq){
