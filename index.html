@@ -336,6 +336,7 @@ html.calm footer{border-top-color:var(--line)}
 .hero-solo::after{left:auto;right:-50px;bottom:-80px}
 @media (max-width:600px){.hero-solo::after{width:110px;height:110px;right:-55px;bottom:-75px}}
 .hero-solo .stack{max-width:none}
+@media (max-width:640px){.hero-solo .hero-logo{width:56px;height:56px;box-shadow:3px 3px 0 var(--ink)}.hero-solo .hero-logo svg{width:44px;height:44px}.hero-solo .stack{gap:14px}}
 .hero-film{margin:0;position:relative}
 .steptl{list-style:none;margin:8px 0 0;padding:0;max-width:none}
 .steptl li{position:relative;padding:0 0 22px 34px}
@@ -1755,8 +1756,8 @@ home(){
     <span class="eyebrow">Life tutoring · Years 7 to 11 · London · from September 2027</span>
     <h1><span class="h1-line">“If AI takes all the jobs,</span> <span class="h1-line">what happens to me?”</span></h1>
     <p class="lede"><strong>If a teenager we care about asked us that, what would we say?</strong></p>
+    <div class="btns"><a class="btn solid" href="#schools">For schools</a><a class="btn" href="#weekend">For parents</a></div>
     <p class="lede">Most of us would struggle. We grew up with different rules: work hard, pass your exams, get a good job. Now nobody knows what work will look like in 5 years.</p>
-    <div class="btns"><a class="btn solid" href="#schools">Bring us to your school</a><a class="btn" href="#weekend">Life tutoring</a></div>
   </div>
   <figure class="hero-film">
     <video id="hero-film" muted loop playsinline preload="metadata" poster="img/hero-story-desktop.jpg?v=34" role="img" aria-label="A short film with a narrator. If AI takes all the jobs, what happens to me? One day, a teenager we care about might ask us that question. What would we say? Twenty years ago, 38 people applied for one graduate job. Today, it's around 140. Imagine they all ask the same AI to write the perfect CV. Who gets the job? We think it's the person who stays calm when a question throws them. Who genuinely listens. Who sends a message afterwards, to say how much they enjoyed meeting everyone. AI can help us get ready for the interview. But it can't walk into the room for us. We want the teenagers at Maverick Minds to be the ones who stand out. Artificial intelligence is a tool. Human intelligence is a skill. And skills can be practised. That's why, every week, teenagers practise one human skill at a time. Built for every brain, including ADHD and Autism. So when a teenager asks what AI will do to their future, there's a bigger question underneath. If a machine can do what I can do, who am I? We can't answer that for them. But we can help them find out, and become the best version of themselves. At your school: one hour a week, and we bring everything. Start with a free assembly. At the weekend: life tutoring, in London. Book a free call first. And online classes, wherever you are. The first one is free. Maverick Minds. Be the one who stands out.">
@@ -1777,6 +1778,19 @@ home(){
   <p><b>Be the one who stands out. Human intelligence is a skill, and skills can be practised.</b> We help teenagers practise every week. Built for every brain, including ADHD and autism.</p>
   <a class="why-more" href="#built">How we built the curriculum →</a>
   <p class="phones-note" id="why-src" style="text-align:left">1. World Economic Forum, <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/">Future of Jobs Report 2025</a>. A global forecast from a survey of large employers.</p>
+</section>
+<section class="stack sec-learn" aria-labelledby="adds-h">
+  <span class="eyebrow">What we add to school</span>
+  <h2 id="adds-h">We think teenagers have enough lessons.</h2>
+  <p class="lede">When the world changes, the usual answer is to teach them more. More subjects, more revision, more tests. We think they need more chances to use what they already know.</p>
+  <p>School gives them the knowledge. We give them somewhere to try it out.</p>
+  <div class="plain-four">
+    <div><h3>Meet new kinds of work</h3><p>A careers day every term, with guest speakers from careers that are growing or have only just appeared.</p></div>
+    <div><h3>Learn to use AI well</h3><p>How to ask it better questions, check what it says and still decide for themselves.</p></div>
+    <div><h3>Build real projects</h3><p>They come up with an idea, make it with a team and work out if it makes money.</p></div>
+    <div><h3>Join a community</h3><p>They meet other teenagers who are practising the same skills, with our team always there.</p></div>
+  </div>
+  <a class="why-more" href="#learn">See the 12 skills →</a>
 </section>
 <section class="stack sec-sessions" aria-labelledby="gets-h">
   <span class="eyebrow">The outcome</span>
@@ -2043,9 +2057,8 @@ built(){
   return `
 <section class="stack">
   <span class="eyebrow">How we built the curriculum</span>
-  <h1>It started with one question.</h1>
-  <p class="lede">Why do teenagers have to work out the most important skills on their own?</p>
-  <p>This page shows how we got from that question to 36 sessions: what we started with, who we asked and what the research says.</p>
+  <h1>Why do teenagers have to work out the most important skills on their own?</h1>
+  <p class="lede">That's the question we started with. This page shows how we got from there to 36 sessions: what we began with, who we asked and what the research says.</p>
   <div class="btns"><a class="btn solid" href="#curriculum">Send me the curriculum</a><a class="btn" href="#learn">See the twelve skills</a></div>
 </section>
 <section class="stack sec-learn">
@@ -2545,6 +2558,7 @@ weekend(){
   <span class="eyebrow">Life tutoring · Weekends in London · from September 2027</span>
   <h1>Life tutoring for teenagers.</h1>
   <p class="lede">You might get them a tutor for maths. This is a tutor for everything else: handling pressure, winning people round and starting again after a setback.</p>
+  <div class="btns"><a class="btn solid" href="#contact" data-topic="Book a free call">Book a free call</a><a class="btn" href="#reserve">Reserve a place</a></div>
   <p><b>We want the teenagers at Maverick Minds to be the ones who stand out.</b></p>
   <p>Three hours every week for young people in Years 7 to 11 (Key Stage 3 and 4), kept apart by key stage. Your teenager has a named life tutor. Built for every brain, including ADHD and autism. No diagnosis needed.</p>
   <p><a class="why-more" href="#learn">See the 12 skills →</a></p>
